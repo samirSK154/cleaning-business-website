@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Samir SK — Websites That Get Cleaning Businesses More Bookings</title>
+<meta name="description" content="I build high-converting websites exclusively for cleaning businesses. More bookings, more clients, more revenue. UK, USA & Australia.">
+<meta name="keywords" content="cleaning business website design, website for cleaning company, Samir SK, cleaning website developer">
+<link rel="canonical" href="https://samirsk.com/">
+<meta property="og:title" content="Samir SK — Websites for Cleaning Businesses">
+<meta property="og:description" content="Done-for-you websites that turn visitors into paying cleaning clients.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ═══════════════════════════════
+   ROOT & RESET
+═══════════════════════════════ */
+:root{
+  --bg:#050D1A;--bg2:#071426;--bg3:#091830;
+  --card:rgba(255,255,255,0.04);--card2:rgba(255,255,255,0.06);
+  --border:rgba(255,255,255,0.07);--border2:rgba(0,230,118,0.2);
+  --green:#00E676;--green2:#00C853;--green3:rgba(0,230,118,0.1);
+  --white:#FFFFFF;--text:#E8EDF5;--muted:#8A9BB5;--muted2:#5A6D8A;
+  --blue:#3B82F6;--amber:#F59E0B;
+  --glow:radial-gradient(ellipse 60% 50% at 70% 30%,rgba(0,230,118,0.12),transparent 70%);
+  --font-head:'Syne',sans-serif;--font-body:'DM Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--green);border-radius:2px}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* ═══════════════════════════════
+   PAGE SYSTEM
+═══════════════════════════════ */
+.page{display:none}
+.page.active{display:block;animation:pgIn .4s cubic-bezier(.16,1,.3,1)}
+@keyframes pgIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════════════════════════
+   SCROLL PROGRESS
+═══════════════════════════════ */
+#spb{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--green),#00B0FF);z-index:9999;width:0%;transition:width .1s}
+
+/* ═══════════════════════════════
+   TOPBAR
+═══════════════════════════════ */
+.topbar{background:linear-gradient(90deg,#0a2a10,#0d3d18,#0a2a10);padding:.5rem 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;position:relative;z-index:201;border-bottom:1px solid rgba(0,230,118,0.1)}
+.tb-left{display:flex;align-items:center;gap:.6rem;font-size:.72rem;color:#a0ffd4}
+.tb-pulse{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;flex-shrink:0}
+.tb-cta{color:#fff;font-weight:700;text-decoration:underline;cursor:pointer;background:none;border:none;font-size:.72rem;font-family:var(--font-body)}
+.tb-right{display:flex;gap:.45rem}
+.tb-btn{display:inline-flex;align-items:center;gap:.3rem;padding:.28rem .75rem;border-radius:4px;font-size:.68rem;font-weight:700;cursor:pointer;border:none;font-family:var(--font-body);transition:.2s;text-decoration:none}
+.tb-wa{background:#25D366;color:#fff}.tb-wa:hover{background:#1DA853}
+.tb-fiv{background:rgba(26,195,128,.2);border:1px solid rgba(26,195,128,.3);color:#4ade80}.tb-fiv:hover{background:rgba(26,195,128,.3)}
+@media(max-width:600px){.tb-right{display:none}}
+
+/* ═══════════════════════════════
+   NAV
+═══════════════════════════════ */
+nav{position:fixed;top:34px;left:0;right:0;z-index:200;background:rgba(5,13,26,.96);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);transition:.3s}
+nav.sc{top:0;box-shadow:0 4px 32px rgba(0,0,0,.6)}
+.ni{max-width:1280px;margin:0 auto;padding:.85rem 5%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-family:var(--font-head);font-size:1.3rem;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:.45rem;letter-spacing:-.5px}
+.lmark{width:30px;height:30px;background:linear-gradient(135deg,var(--green),#00B0FF);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:900;color:var(--bg);flex-shrink:0}
+.logo-txt{color:var(--white)}.logo-txt span{color:var(--green)}
+.nav-links{display:flex;list-style:none;gap:.1rem}
+.nav-links a{color:var(--muted);font-size:.8rem;font-weight:500;padding:.4rem .78rem;border-radius:5px;cursor:pointer;transition:.2s;display:block}
+.nav-links a:hover,.nav-links a.on{color:var(--white);background:rgba(0,230,118,.07)}
+.hasdrop{position:relative}
+.hasdrop:hover .drop{display:flex}
+.drop{display:none;position:absolute;top:calc(100%+6px);left:0;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:.45rem;min-width:210px;flex-direction:column;gap:.1rem;box-shadow:0 16px 40px rgba(0,0,0,.6);z-index:100}
+.drop a{color:var(--muted);font-size:.76rem;padding:.42rem .75rem;border-radius:5px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:.45rem}
+.drop a i{color:var(--green);font-size:.65rem;width:14px}
+.drop a:hover{color:var(--white);background:rgba(0,230,118,.07)}
+.nav-end{display:flex;align-items:center;gap:.55rem}
+.n-fiv{display:flex;align-items:center;gap:.32rem;border:1px solid rgba(26,195,128,.28);color:#4ade80;padding:.38rem .78rem;border-radius:5px;font-size:.72rem;font-weight:700;cursor:pointer;background:rgba(26,195,128,.05);transition:.2s;text-decoration:none}
+.n-fiv:hover{background:rgba(26,195,128,.12)}
+.n-cta{background:var(--green);color:var(--bg);padding:.45rem 1.1rem;border-radius:5px;font-family:var(--font-head);font-weight:700;font-size:.8rem;cursor:pointer;border:none;transition:.2s;white-space:nowrap}
+.n-cta:hover{background:var(--green2);transform:translateY(-1px)}
+.hbg{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:.3rem}
+.hbg span{width:20px;height:2px;background:var(--muted);border-radius:1px;transition:.25s}
+.mob{display:none;position:fixed;inset:0;background:var(--bg2);z-index:198;flex-direction:column;align-items:center;justify-content:center;gap:1.8rem}
+.mob.show{display:flex;animation:pgIn .3s ease}
+.mob a{color:var(--white);font-family:var(--font-head);font-size:1.1rem;font-weight:700;cursor:pointer}
+.mob-close{position:absolute;top:1.2rem;right:1.5rem;background:none;border:none;color:var(--muted);font-size:1rem;cursor:pointer}
+
+/* ═══════════════════════════════
+   SHARED UTILITIES
+═══════════════════════════════ */
+.wrap{max-width:1280px;margin:0 auto;padding:0 5%}
+.sec{padding:6rem 0}
+.sec-label{font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--green);margin-bottom:.8rem;display:flex;align-items:center;gap:.4rem}
+.sec-label::before{content:'';width:20px;height:2px;background:var(--green);border-radius:1px}
+.sec-title{font-family:var(--font-head);font-size:clamp(1.9rem,3.8vw,3rem);font-weight:800;letter-spacing:-1px;margin-bottom:1rem;color:var(--white);line-height:1.15}
+.sec-title em{color:var(--green);font-style:normal}
+.sec-sub{color:var(--muted);max-width:540px;font-size:.97rem;line-height:1.78;margin-bottom:2.5rem}
+.center{text-align:center}.center .sec-sub{margin:0 auto 2.5rem}
+
+/* ═══════════════════════════════
+   BUTTONS
+═══════════════════════════════ */
+.btn-g{display:inline-flex;align-items:center;gap:.42rem;background:var(--green);color:var(--bg);padding:.85rem 1.8rem;border-radius:8px;font-family:var(--font-head);font-weight:700;font-size:.88rem;border:none;cursor:pointer;transition:.25s;box-shadow:0 0 28px rgba(0,230,118,.25);white-space:nowrap}
+.btn-g:hover{background:var(--green2);transform:translateY(-2px);box-shadow:0 0 42px rgba(0,230,118,.42)}
+.btn-o{display:inline-flex;align-items:center;gap:.42rem;border:1px solid var(--border);color:var(--text);padding:.85rem 1.8rem;border-radius:8px;font-family:var(--font-head);font-weight:600;font-size:.88rem;cursor:pointer;background:rgba(255,255,255,.03);transition:.25s;white-space:nowrap;backdrop-filter:blur(8px)}
+.btn-o:hover{border-color:var(--green);color:var(--green);background:rgba(0,230,118,.05)}
+.btn-wa{display:inline-flex;align-items:center;gap:.42rem;background:#25D366;color:#fff;padding:.85rem 1.8rem;border-radius:8px;font-family:var(--font-head);font-weight:700;font-size:.88rem;border:none;cursor:pointer;transition:.25s;white-space:nowrap;text-decoration:none}
+.btn-wa:hover{background:#1DA853;transform:translateY(-2px)}
+.btn-row{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+
+/* ═══════════════════════════════
+   FLOAT BUTTONS
+═══════════════════════════════ */
+.float-btns{position:fixed;right:1.2rem;bottom:1.5rem;z-index:130;display:flex;flex-direction:column;gap:.42rem;align-items:flex-end;transition:bottom .3s}
+.fb{display:flex;align-items:center;gap:.4rem;padding:.54rem .95rem;border-radius:50px;font-size:.73rem;font-weight:700;border:none;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.4);transition:.2s;text-decoration:none;white-space:nowrap}
+.fb:hover{transform:translateY(-2px)}
+.fb-wa{background:#25D366;color:#fff}
+.fb-fiv{background:#1AC380;color:#fff}
+
+/* ═══════════════════════════════
+   STICKY BAR
+═══════════════════════════════ */
+#sbar{position:fixed;bottom:0;left:0;right:0;z-index:120;background:rgba(5,13,26,.97);border-top:1px solid rgba(0,230,118,.18);backdrop-filter:blur(20px);padding:.65rem 5%;display:flex;align-items:center;justify-content:space-between;gap:.8rem;transform:translateY(100%);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+#sbar.show{transform:translateY(0)}
+.sb-l{display:flex;align-items:center;gap:.75rem;flex:1;min-width:0}
+.sb-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--green),#00B0FF);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;font-family:var(--font-head);font-weight:800;color:var(--bg)}
+.sb-t1{font-family:var(--font-head);font-size:.76rem;font-weight:700;color:var(--white)}
+.sb-t2{font-size:.62rem;color:var(--muted)}
+.sb-live{display:flex;align-items:center;gap:.35rem;font-size:.64rem;color:var(--green);white-space:nowrap}
+.sb-live span{width:5px;height:5px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+.sb-btns{display:flex;gap:.5rem;flex-shrink:0}
+.sbb{display:inline-flex;align-items:center;gap:.35rem;padding:.48rem 1rem;border-radius:5px;font-size:.74rem;font-weight:700;border:none;cursor:pointer;white-space:nowrap;transition:.2s;text-decoration:none;font-family:var(--font-body)}
+.sbb-g{background:var(--green);color:var(--bg)}.sbb-g:hover{background:var(--green2)}
+.sbb-w{background:#25D366;color:#fff}.sbb-w:hover{background:#1DA853}
+.sbb-f{background:#1AC380;color:#fff}.sbb-f:hover{background:#15A86C}
+.sb-x{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--muted);font-size:.6rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;flex-shrink:0}
+.sb-x:hover{color:var(--white)}
+
+/* ═══════════════════════════════
+   WA QUICK PANEL
+═══════════════════════════════ */
+#waq{position:fixed;left:1.2rem;bottom:5rem;z-index:130;background:var(--bg2);border:1px solid rgba(37,211,102,.2);border-radius:12px;padding:.9rem 1rem;max-width:235px;box-shadow:0 10px 32px rgba(0,0,0,.5);transform:translateY(20px);opacity:0;pointer-events:none;transition:.35s}
+#waq.show{transform:translateY(0);opacity:1;pointer-events:all}
+.wq-hi{font-size:.7rem;color:var(--muted);margin-bottom:.5rem}
+.wq-msg{font-size:.76rem;color:var(--white);font-weight:600;margin-bottom:.75rem;line-height:1.45}
+.wq-opts{display:flex;flex-direction:column;gap:.35rem}
+.wq-o{background:rgba(37,211,102,.07);border:1px solid rgba(37,211,102,.15);color:#4ade80;padding:.4rem .65rem;border-radius:5px;font-size:.7rem;font-weight:600;cursor:pointer;text-align:left;transition:.2s;text-decoration:none;display:block}
+.wq-o:hover{background:rgba(37,211,102,.15)}
+.wq-close{position:absolute;top:.45rem;right:.45rem;background:none;border:none;color:var(--muted);font-size:.6rem;cursor:pointer}
+
+/* ═══════════════════════════════
+   POPUP — right side
+═══════════════════════════════ */
+#popup{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-start;justify-content:flex-end;background:rgba(0,0,0,.65);backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:opacity .3s;padding:5rem 1.5rem 1rem}
+#popup.show{opacity:1;pointer-events:all}
+.pop-box{background:var(--bg2);border:1px solid var(--border2);border-radius:16px;width:100%;max-width:440px;position:relative;overflow:hidden;transform:translateX(30px);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+#popup.show .pop-box{transform:translateX(0)}
+.pop-bar{height:3px;background:linear-gradient(90deg,var(--green),#00B0FF)}
+.pop-close{position:absolute;top:.85rem;right:.85rem;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--muted);font-size:.65rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;transition:.2s}
+.pop-close:hover{color:var(--white);border-color:var(--green)}
+.pop-body{padding:1.75rem}
+.pop-tabs{display:flex;gap:.4rem;margin-bottom:1.25rem;background:rgba(255,255,255,.04);border-radius:7px;padding:.28rem}
+.pop-tab{flex:1;padding:.42rem;border-radius:5px;font-size:.72rem;font-weight:700;text-align:center;cursor:pointer;transition:.2s;color:var(--muted);border:none;background:transparent;font-family:var(--font-body)}
+.pop-tab.on{background:var(--green);color:var(--bg)}
+.pop-badge{display:inline-flex;align-items:center;gap:.35rem;background:var(--green3);border:1px solid var(--border2);color:var(--green);padding:.22rem .65rem;border-radius:3px;font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.85rem}
+.pop-badge .dot{width:5px;height:5px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+.pop-title{font-family:var(--font-head);font-size:1.2rem;font-weight:800;color:var(--white);margin-bottom:.4rem}
+.pop-sub{font-size:.78rem;color:var(--muted);line-height:1.65;margin-bottom:1rem}
+.audit-list{background:rgba(0,230,118,.05);border:1px solid rgba(0,230,118,.12);border-radius:8px;padding:.75rem .9rem;margin-bottom:1rem;display:flex;flex-direction:column;gap:.3rem}
+.al-label{font-size:.62rem;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.12rem}
+.al-item{display:flex;align-items:center;gap:.42rem;font-size:.73rem;color:var(--text)}
+.al-item i{color:var(--green);font-size:.6rem;flex-shrink:0}
+.pop-form{display:flex;flex-direction:column;gap:.52rem}
+.pop-inp{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:.62rem .88rem;color:var(--white);font-family:var(--font-body);font-size:.82rem;outline:none;transition:.2s}
+.pop-inp:focus{border-color:rgba(0,230,118,.45);box-shadow:0 0 0 3px rgba(0,230,118,.07)}
+.pop-inp::placeholder{color:var(--muted);opacity:.55}
+.pop-sel{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:.62rem .88rem;color:var(--text);font-family:var(--font-body);font-size:.82rem;outline:none;transition:.2s;cursor:pointer}
+.pop-sel:focus{border-color:rgba(0,230,118,.45)}
+.pop-sel option{background:var(--bg2)}
+.pop-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.pop-submit{width:100%;background:var(--green);color:var(--bg);padding:.8rem;border-radius:6px;font-family:var(--font-head);font-size:.88rem;font-weight:700;border:none;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:.4rem;box-shadow:0 4px 16px rgba(0,230,118,.22)}
+.pop-submit:hover{background:var(--green2);transform:translateY(-1px)}
+.pop-trust{display:flex;align-items:center;justify-content:center;gap:.85rem;margin-top:.85rem;padding-top:.85rem;border-top:1px solid var(--border)}
+.pti{display:flex;align-items:center;gap:.28rem;font-size:.6rem;color:var(--muted)}
+.pti i{color:var(--green);font-size:.58rem}
+
+/* ═══════════════════════════════
+   EXIT TOAST
+═══════════════════════════════ */
+#etst{position:fixed;top:1.2rem;left:50%;transform:translateX(-50%) translateY(-90px);z-index:1001;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:.8rem 1.1rem;display:flex;align-items:center;gap:.75rem;box-shadow:0 10px 32px rgba(0,0,0,.5);max-width:420px;width:calc(100% - 2rem);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+#etst.show{transform:translateX(-50%) translateY(0)}
+.et-ico{width:36px;height:36px;border-radius:8px;background:var(--green3);display:flex;align-items:center;justify-content:center;color:var(--green);font-size:.9rem;flex-shrink:0}
+.et-t{font-family:var(--font-head);font-size:.8rem;font-weight:700;color:var(--white);margin-bottom:.12rem}
+.et-s{font-size:.67rem;color:var(--muted)}
+.et-btn{background:var(--green);color:var(--bg);padding:.38rem .82rem;border-radius:5px;font-size:.7rem;font-weight:700;border:none;cursor:pointer;white-space:nowrap;flex-shrink:0;font-family:var(--font-head)}
+.et-x{background:none;border:none;color:var(--muted);font-size:.65rem;cursor:pointer;flex-shrink:0}
+
+/* ═══════════════════════════════
+   CTA BAND
+═══════════════════════════════ */
+.ctab{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:2.5rem 5%;text-align:center;position:relative;overflow:hidden}
+.ctab::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(0,230,118,.06),transparent 70%)}
+.ctab-in{max-width:640px;margin:0 auto;position:relative;z-index:1}
+.ctab h3{font-family:var(--font-head);font-size:clamp(1.1rem,2.2vw,1.55rem);font-weight:800;color:var(--white);margin-bottom:.4rem}
+.ctab p{color:var(--muted);font-size:.83rem;margin-bottom:1.3rem;line-height:1.65}
+.ctab-btns{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap}
+
+/* ═══════════════════════════════
+   HERO
+═══════════════════════════════ */
+.hero{min-height:100vh;display:flex;align-items:center;padding:9rem 5% 5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:var(--glow)}
+.hero-grid{position:absolute;inset:0;background-image:radial-gradient(rgba(0,230,118,.08) 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(ellipse 70% 70% at 50% 30%,black 20%,transparent 80%);pointer-events:none}
+.hero-inner{max-width:1280px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.15fr .85fr;gap:4rem;align-items:center;position:relative;z-index:1}
+.h-badge{display:inline-flex;align-items:center;gap:.45rem;background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.2);padding:.35rem 1rem;border-radius:50px;font-size:.73rem;color:var(--green);font-weight:600;margin-bottom:1.6rem}
+.h-badge-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+h1.ht{font-family:var(--font-head);font-size:clamp(2.4rem,5vw,4.2rem);font-weight:800;line-height:1.06;letter-spacing:-2px;color:var(--white);margin-bottom:1rem}
+h1.ht .hg{color:var(--green)}
+.h-sub{font-size:1.05rem;color:var(--muted);max-width:480px;margin-bottom:1.8rem;font-weight:300;line-height:1.72}
+.bchips{display:flex;flex-wrap:wrap;gap:.42rem;margin-bottom:1.8rem}
+.bchip{display:inline-flex;align-items:center;gap:.3rem;padding:.26rem .65rem;border-radius:3px;font-size:.68rem;font-weight:600}
+.bc-g{background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.2);color:var(--green)}
+.bc-b{background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);color:#93C5FD}
+.bc-a{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);color:#FCD34D}
+.h-trust{display:flex;align-items:center;gap:.8rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border);flex-wrap:wrap}
+.h-avs{display:flex}.h-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--green),#00B0FF);border:2px solid var(--bg);margin-left:-6px;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700;color:var(--bg)}
+.h-av:first-child{margin-left:0}
+.h-trust-txt{font-size:.75rem;color:var(--muted)}.h-trust-txt strong{color:var(--white)}
+.h-stars{color:var(--amber);font-size:.7rem}
+/* Fiverr strip */
+.fiv-strip{display:flex;align-items:center;gap:.8rem;background:rgba(6,9,22,.85);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;margin-top:.8rem}
+.fiv-ico{width:32px;height:32px;background:#1AC380;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:900;color:#fff;font-size:.9rem;flex-shrink:0}
+.fiv-txt .fl{font-size:.6rem;color:#4ade80;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.fiv-txt .fv{font-size:.78rem;color:var(--white);font-weight:600}
+.fiv-btn{background:#1AC380;color:#fff;padding:.38rem .85rem;border-radius:5px;font-size:.72rem;font-weight:700;border:none;cursor:pointer;white-space:nowrap;transition:.2s;flex-shrink:0;text-decoration:none;display:inline-flex;align-items:center}
+.fiv-btn:hover{background:#15A86C}
+/* Hero right dashboard */
+.hero-right{position:relative}
+.vcard{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;overflow:hidden;backdrop-filter:blur(12px)}
+.vh{background:rgba(255,255,255,.03);padding:.85rem 1.1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.vh-t{font-family:var(--font-head);font-size:.75rem;font-weight:700;color:var(--white)}
+.vh-live{display:flex;align-items:center;gap:.3rem;font-size:.63rem;color:#22C55E}
+.vh-live span{width:5px;height:5px;background:#22C55E;border-radius:50%;animation:pulse 2s infinite}
+.vb{padding:1rem;display:flex;flex-direction:column;gap:.85rem}
+.vmr{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.vm{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:8px;padding:.75rem;text-align:center}
+.vmn{font-family:var(--font-head);font-size:1.3rem;font-weight:800;line-height:1}
+.vmn.g{color:var(--green)}.vmn.b{color:#60A5FA}.vmn.a{color:var(--amber)}
+.vml{font-size:.56rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-top:.18rem}
+.vbars{display:flex;flex-direction:column;gap:.5rem}
+.vbar-row{display:flex;flex-direction:column}
+.vbt{display:flex;justify-content:space-between;font-size:.66rem;color:var(--muted);margin-bottom:3px}
+.vbb{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.vbf{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--green),#00B0FF)}
+.vprojs{display:flex;flex-direction:column;gap:.42rem}
+.vproj{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:7px;padding:.52rem .78rem;display:flex;align-items:center;justify-content:space-between}
+.vpico{width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.72rem;flex-shrink:0}
+.vpl{display:flex;align-items:center;gap:.45rem}
+.vpn{font-size:.68rem;font-weight:600;color:var(--white)}
+.vpt{font-size:.58rem;color:var(--muted)}
+.vbdg{font-size:.58rem;font-weight:700;padding:.14rem .42rem;border-radius:3px}
+.vbdg-g{background:rgba(34,197,94,.1);color:#22C55E;border:1px solid rgba(34,197,94,.2)}
+.vbdg-b{background:rgba(59,130,246,.1);color:#60A5FA;border:1px solid rgba(59,130,246,.2)}
+.vchip{position:absolute;background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:.5rem .8rem;font-size:.68rem;font-weight:600;color:var(--white);box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:2;display:flex;align-items:center;gap:.38rem;white-space:nowrap}
+.vchip1{top:-14px;right:-12px}.vchip2{bottom:-14px;left:-12px}
+.vchip-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+@media(max-width:1024px){.hero-inner{grid-template-columns:1fr}.hero-right{display:none}}
+
+/* TICKER */
+.ticker-wrap{overflow:hidden;padding:.6rem 0;background:rgba(255,255,255,.02);border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:relative}
+.ticker-wrap::before,.ticker-wrap::after{content:'';position:absolute;top:0;bottom:0;width:50px;z-index:1}
+.ticker-wrap::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.ticker-wrap::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.ticker{display:flex;gap:.45rem;animation:tick 25s linear infinite;width:max-content}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tg{background:var(--green3);border:1px solid rgba(0,230,118,.15);color:var(--green);padding:.2rem .6rem;border-radius:3px;font-size:.63rem;white-space:nowrap;font-weight:600}
+
+/* TRUST BAR */
+.trust-bar{padding:2.5rem 5%;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2)}
+.trust-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;justify-content:space-between}
+.trust-label{font-size:.75rem;color:var(--muted);white-space:nowrap}
+.trust-logos{display:flex;gap:2rem;flex-wrap:wrap;align-items:center}
+.trust-logo{font-family:var(--font-head);font-weight:700;font-size:.85rem;color:rgba(255,255,255,.25);letter-spacing:2px;text-transform:uppercase}
+.stars-g{color:var(--amber);font-size:.85rem}
+
+/* STATS BAND */
+.sband{background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:2.25rem 5%}
+.sbi{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1.75rem;text-align:center}
+.sbn{font-family:var(--font-head);font-size:2.2rem;font-weight:800;color:var(--white);line-height:1}
+.sbn b{color:var(--green)}
+.sbl{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.28rem}
+@media(max-width:600px){.sbi{grid-template-columns:1fr 1fr}}
+
+/* SOCIAL STRIP */
+.social-strip{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.75rem 5%}
+.ss-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem}
+.ss-name{font-family:var(--font-head);font-size:1rem;font-weight:800;color:var(--white)}
+.ss-sub{font-size:.75rem;color:var(--muted)}
+.ss-socs{display:flex;gap:.6rem;flex-wrap:wrap}
+.soc-btn{display:flex;align-items:center;gap:.38rem;padding:.42rem .9rem;border-radius:5px;font-size:.73rem;font-weight:600;text-decoration:none;transition:.2s;border:1px solid var(--border);color:var(--muted);background:rgba(255,255,255,.03);cursor:pointer}
+.soc-btn:hover{transform:translateY(-2px);border-color:rgba(0,230,118,.3);color:var(--green);background:var(--green3)}
+.ss-stats{display:flex;gap:1.5rem}
+.ss-stat .n{font-family:var(--font-head);font-size:1.4rem;font-weight:800;color:var(--white)}
+.ss-stat .n b{color:var(--green)}
+.ss-stat .l{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+
+/* SERVICES */
+.svgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.svc{background:var(--card);padding:1.6rem;transition:.22s;position:relative;cursor:pointer;overflow:hidden}
+.svc::after{content:'';position:absolute;top:0;left:0;width:0;height:3px;background:linear-gradient(90deg,var(--green),#00B0FF);transition:.3s}
+.svc:hover{background:var(--card2)}.svc:hover::after{width:100%}
+.svc-n{font-size:.58rem;color:var(--green);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem;opacity:.7}
+.svc-i{width:38px;height:38px;border-radius:8px;background:var(--green3);border:1px solid rgba(0,230,118,.18);display:flex;align-items:center;justify-content:center;font-size:.95rem;color:var(--green);margin-bottom:.85rem}
+.svc-t{font-family:var(--font-head);font-size:.85rem;font-weight:700;color:var(--white);margin-bottom:.35rem}
+.svc-d{font-size:.74rem;color:var(--muted);line-height:1.58}
+.svc-arr{display:inline-flex;align-items:center;gap:.25rem;color:var(--green);font-size:.68rem;font-weight:600;margin-top:.65rem;opacity:0;transform:translateX(-4px);transition:.22s}
+.svc:hover .svc-arr{opacity:1;transform:translateX(0)}
+@media(max-width:900px){.svgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.svgrid{grid-template-columns:1fr}}
+
+/* PROCESS */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;position:relative}
+.pgrid::after{content:'';position:absolute;top:22px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,230,118,.2),rgba(0,230,118,.2),transparent)}
+.pc{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.4rem 1.15rem;text-align:center;transition:.2s}
+.pc:hover{border-color:rgba(0,230,118,.2)}
+.pn{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--green),#00B0FF);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:.88rem;font-weight:800;color:var(--bg);margin:0 auto .85rem;box-shadow:0 4px 14px rgba(0,230,118,.22)}
+.pt2{font-family:var(--font-head);font-size:.82rem;font-weight:700;color:var(--white);margin-bottom:.35rem}
+.pd{font-size:.72rem;color:var(--muted);line-height:1.55}
+@media(max-width:768px){.pgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.pgrid{grid-template-columns:1fr}}
+
+/* TESTIMONIALS */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.tc{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:.2s;position:relative;overflow:hidden}
+.tc::before{content:'"';position:absolute;top:.2rem;right:1rem;font-size:3.5rem;color:rgba(0,230,118,.05);font-family:var(--font-head);line-height:1}
+.tc:hover{border-color:rgba(0,230,118,.18)}
+.tc-stars{color:var(--amber);font-size:.74rem;letter-spacing:2px;margin-bottom:.6rem}
+.tc-q{font-size:.82rem;color:var(--muted);line-height:1.75;font-style:italic;margin-bottom:1rem}
+.tc-a{display:flex;align-items:center;gap:.6rem}
+.tc-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--green),#00B0FF);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;font-size:.8rem;color:var(--bg);flex-shrink:0}
+.tc-n{font-size:.78rem;font-weight:700;color:var(--white)}
+.tc-r{font-size:.65rem;color:var(--muted)}
+@media(max-width:900px){.tgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.tgrid{grid-template-columns:1fr}}
+
+/* PORTFOLIO */
+.pf-filt{display:flex;gap:.42rem;flex-wrap:wrap;justify-content:center;margin-bottom:2rem}
+.pfb{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:.32rem .85rem;border-radius:3px;font-size:.72rem;cursor:pointer;transition:.2s;font-weight:500}
+.pfb.on,.pfb:hover{background:var(--green);border-color:var(--green);color:var(--bg)}
+.pgrid2{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.pfc{background:var(--card);border:1px solid var(--border);border-radius:11px;overflow:hidden;transition:.2s;cursor:pointer}
+.pfc:hover{border-color:rgba(0,230,118,.25);transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.pft{background:var(--bg3);height:130px;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;border-bottom:1px solid var(--border)}
+.pov{position:absolute;inset:0;background:rgba(0,230,118,.85);display:flex;align-items:center;justify-content:center;gap:.75rem;opacity:0;transition:.22s}
+.pfc:hover .pov{opacity:1}
+.pov a{width:36px;height:36px;border-radius:7px;background:rgba(5,13,26,.4);border:1px solid rgba(5,13,26,.3);display:flex;align-items:center;justify-content:center;color:var(--bg);font-size:.75rem;text-decoration:none;transition:.2s}
+.pbd{padding:1rem}
+.pcat{font-size:.62rem;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem}
+.ptit{font-family:var(--font-head);font-size:.82rem;font-weight:700;color:var(--white);margin-bottom:.6rem}
+.ptags{display:flex;flex-wrap:wrap;gap:.3rem}
+.ptg{background:var(--green3);border:1px solid rgba(0,230,118,.15);color:var(--green);padding:.13rem .45rem;border-radius:3px;font-size:.59rem;font-weight:600}
+@media(max-width:900px){.pgrid2{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.pgrid2{grid-template-columns:1fr}}
+
+/* FAQ */
+.fwrap{max-width:720px;margin:0 auto}
+.faq{border-bottom:1px solid var(--border);padding:.88rem 0;cursor:pointer}
+.ftop{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.fq{font-family:var(--font-head);font-size:.85rem;font-weight:700;color:var(--white)}
+.fico{color:var(--green);font-size:.68rem;transition:.3s;flex-shrink:0}
+.faq.open .fico{transform:rotate(45deg);color:var(--green)}
+.fans{font-size:.78rem;color:var(--muted);line-height:1.7;max-height:0;overflow:hidden;transition:.33s}
+.faq.open .fans{max-height:200px;padding-top:.55rem}
+
+/* ABOUT PAGE */
+.agrid{display:grid;grid-template-columns:300px 1fr;gap:3rem;align-items:start}
+.acard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.75rem;text-align:center;position:sticky;top:6rem}
+.aav{font-size:3.5rem;margin-bottom:.75rem;line-height:1}
+.anm{font-family:var(--font-head);font-size:1.2rem;font-weight:800;color:var(--white);margin-bottom:.2rem}
+.arl{font-size:.73rem;color:var(--green);margin-bottom:.35rem}
+.adom{font-size:.68rem;color:var(--muted);margin-bottom:.9rem}
+.adom a{color:var(--green);text-decoration:none}
+.asts{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-bottom:1rem}
+.ast{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:.52rem .3rem;text-align:center}
+.astn{font-family:var(--font-head);font-size:1rem;font-weight:800;color:var(--green)}
+.astl{font-size:.52rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-top:.08rem}
+.a-socs{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;margin-top:.7rem}
+.a-soc{display:flex;align-items:center;gap:.3rem;padding:.3rem .62rem;border-radius:4px;font-size:.65rem;font-weight:600;text-decoration:none;transition:.2s;border:1px solid var(--border);color:var(--muted);cursor:pointer}
+.a-soc:hover{color:var(--green);border-color:rgba(0,230,118,.3);background:var(--green3)}
+.ac h2{font-family:var(--font-head);font-size:clamp(1.5rem,2.8vw,2.2rem);font-weight:800;letter-spacing:-.03em;margin-bottom:.7rem;color:var(--white)}
+.ac h2 em{color:var(--green);font-style:normal}
+.ac p{color:var(--muted);font-size:.84rem;line-height:1.78;margin-bottom:.85rem}
+.skg{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:1.2rem 0}
+.sk{display:flex;flex-direction:column}
+.skt{display:flex;justify-content:space-between;font-size:.65rem;color:var(--text);margin-bottom:4px}
+.skb{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.skf{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--green),#00B0FF)}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:1rem}
+.why{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.78rem;display:flex;align-items:flex-start;gap:.52rem}
+.wi{color:var(--green);font-size:.85rem;flex-shrink:0;margin-top:.08rem}
+.wt{font-size:.73rem;font-weight:700;color:var(--white);margin-bottom:.12rem}
+.wd{font-size:.67rem;color:var(--muted);line-height:1.42}
+@media(max-width:900px){.agrid{grid-template-columns:1fr}.acard{position:static}.skg,.wg{grid-template-columns:1fr}.asts{grid-template-columns:repeat(4,1fr)}}
+
+/* CONTACT */
+.cgrid{display:grid;grid-template-columns:1fr 1.5fr;gap:3rem;align-items:start}
+.cinfo{display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.25rem}
+.cir{display:flex;align-items:center;gap:.75rem;background:var(--card);border:1px solid var(--border);border-radius:9px;padding:.72rem .9rem;transition:.2s;cursor:pointer;text-decoration:none}
+.cir:hover{border-color:rgba(0,230,118,.25)}
+.cico{width:32px;height:32px;border-radius:6px;background:var(--green3);border:1px solid rgba(0,230,118,.18);display:flex;align-items:center;justify-content:center;color:var(--green);font-size:.8rem;flex-shrink:0}
+.clbl{font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.cval{font-size:.8rem;font-weight:600;color:var(--white)}
+.avbox{background:rgba(0,230,118,.05);border:1px solid rgba(0,230,118,.18);border-radius:9px;padding:.85rem 1rem;margin-bottom:1.25rem}
+.avt{font-size:.78rem;font-weight:700;color:var(--green);margin-bottom:.2rem}
+.avd{font-size:.68rem;color:var(--muted)}
+.cform{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.75rem;display:flex;flex-direction:column;gap:.85rem}
+.cform h3{font-family:var(--font-head);font-size:1rem;font-weight:800;color:var(--white)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.fg{display:flex;flex-direction:column;gap:.32rem}
+.fg label{font-size:.66rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.07em}
+.fg input,.fg select,.fg textarea{background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:.62rem .88rem;color:var(--white);font-family:var(--font-body);font-size:.82rem;outline:none;transition:.2s;resize:vertical}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:rgba(0,230,118,.45);box-shadow:0 0 0 3px rgba(0,230,118,.07)}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--muted);opacity:.5}
+.fg select option{background:var(--bg2)}
+.fg textarea{min-height:90px}
+.fsub{width:100%;background:var(--green);color:var(--bg);padding:.85rem;border-radius:7px;font-family:var(--font-head);font-size:.88rem;font-weight:700;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.4rem;transition:.2s;box-shadow:0 4px 18px rgba(0,230,118,.2)}
+.fsub:hover{background:var(--green2);transform:translateY(-1px)}
+.fhint{font-size:.65rem;color:var(--muted);text-align:center}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}.frow{grid-template-columns:1fr}}
+
+/* HIRE ME */
+.plgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.plt{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.75rem;display:flex;flex-direction:column;gap:.7rem;transition:.2s;position:relative}
+.plt:hover{border-color:rgba(0,230,118,.25);transform:translateY(-2px)}
+.plic{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.ifiv{background:rgba(26,195,128,.1);color:#1AC380;border:1px solid rgba(26,195,128,.2);font-weight:900;font-size:1.1rem;font-family:var(--font-head)}
+.idir{background:rgba(0,230,118,.1);color:var(--green);border:1px solid rgba(0,230,118,.2)}
+.ilin{background:rgba(10,102,194,.1);color:#0a66c2;border:1px solid rgba(10,102,194,.2)}
+.pln{font-family:var(--font-head);font-size:1rem;font-weight:800;color:var(--white)}
+.pld{font-size:.75rem;color:var(--muted);line-height:1.58}
+.plp{display:flex;flex-direction:column;gap:.35rem;flex:1}
+.plpk{display:flex;align-items:center;gap:.42rem;font-size:.73rem;color:var(--text)}
+.plpk i{color:var(--green);font-size:.6rem}
+.plbtn{display:inline-flex;align-items:center;justify-content:center;padding:.72rem 1.2rem;border-radius:7px;font-size:.8rem;font-weight:700;border:none;cursor:pointer;transition:.2s;text-decoration:none;font-family:var(--font-head);margin-top:.2rem}
+.bfiv{background:#1AC380;color:#fff}.bfiv:hover{background:#15A86C;transform:translateY(-1px)}
+.bdir{background:var(--green);color:var(--bg)}.bdir:hover{background:var(--green2);transform:translateY(-1px)}
+.blin{background:#0a66c2;color:#fff}.blin:hover{background:#0855a3;transform:translateY(-1px)}
+@media(max-width:900px){.plgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.plgrid{grid-template-columns:1fr}}
+
+/* BLOG */
+.bgrd{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.bc{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:.2s;cursor:pointer}
+.bc:hover{border-color:rgba(0,230,118,.22);transform:translateY(-3px)}
+.bth{background:var(--bg3);height:85px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;border-bottom:1px solid var(--border);position:relative}
+.bcat{position:absolute;bottom:.5rem;right:.65rem;background:var(--green3);border:1px solid rgba(0,230,118,.2);color:var(--green);font-size:.6rem;font-weight:700;padding:.14rem .45rem;border-radius:3px}
+.bbd{padding:1.1rem}
+.bm{display:flex;gap:.35rem;align-items:center;font-size:.62rem;color:var(--muted);margin-bottom:.45rem}
+.btit{font-family:var(--font-head);font-size:.82rem;font-weight:700;color:var(--white);line-height:1.38;margin-bottom:.45rem}
+.bsnp{font-size:.72rem;color:var(--muted);line-height:1.55;margin-bottom:.75rem}
+.bmore{display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:700;color:var(--green);text-decoration:none;transition:.2s}
+.bmore:hover{gap:.5rem}
+@media(max-width:900px){.bgrd{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.bgrd{grid-template-columns:1fr}}
+
+/* SUB PAGE HERO */
+.sub-hero{background:var(--bg2);border-bottom:1px solid var(--border);padding:8rem 5% 4rem;position:relative;overflow:hidden}
+.sub-hero::before{content:'';position:absolute;inset:0;background:var(--glow);pointer-events:none}
+.sub-inner{max-width:800px;position:relative;z-index:1}
+.breadcrumb{display:flex;align-items:center;gap:.4rem;font-size:.7rem;color:var(--muted);margin-bottom:1.1rem;flex-wrap:wrap}
+.breadcrumb span{cursor:pointer;transition:.2s}.breadcrumb span:hover{color:var(--green)}
+.breadcrumb .sep{color:var(--border)}.breadcrumb .cur{color:var(--text)}
+h1.shp{font-family:var(--font-head);font-size:clamp(1.7rem,3.5vw,2.7rem);font-weight:800;line-height:1.1;letter-spacing:-.03em;color:var(--white);margin-bottom:.65rem}
+h1.shp span{color:var(--green)}
+.shp-sub{color:var(--muted);font-size:.9rem;max-width:560px;line-height:1.7;margin-bottom:1.4rem}
+.shp-btns{display:flex;gap:.55rem;flex-wrap:wrap}
+
+/* BEN GRID */
+.ben-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.ben{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.35rem;transition:.2s;position:relative;overflow:hidden}
+.ben::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green),#00B0FF);transform:scaleX(0);transition:.3s;transform-origin:left}
+.ben:hover::after{transform:scaleX(1)}
+.ben:hover{border-color:rgba(0,230,118,.22)}
+.ben-ico{width:38px;height:38px;border-radius:8px;background:var(--green3);border:1px solid rgba(0,230,118,.18);display:flex;align-items:center;justify-content:center;color:var(--green);font-size:.9rem;margin-bottom:.75rem}
+.ben-t{font-family:var(--font-head);font-size:.82rem;font-weight:700;color:var(--white);margin-bottom:.3rem}
+.ben-d{font-size:.72rem;color:var(--muted);line-height:1.55}
+.ben-arr{display:inline-block;margin-top:.65rem;font-size:.7rem;font-weight:700;color:var(--green);cursor:pointer;transition:.2s}
+@media(max-width:900px){.ben-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.ben-grid{grid-template-columns:1fr}}
+
+/* FIVERR SECTION */
+.fiv-section{background:linear-gradient(135deg,rgba(26,195,128,.06),rgba(0,176,255,.04));border:1px solid rgba(26,195,128,.18);border-radius:16px;padding:2.5rem;position:relative;overflow:hidden}
+.fiv-section::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(26,195,128,.15),transparent 70%);pointer-events:none}
+.fiv-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0}
+.fiv-badge{display:flex;align-items:center;gap:.38rem;background:rgba(26,195,128,.07);border:1px solid rgba(26,195,128,.18);color:#4ade80;padding:.32rem .75rem;border-radius:4px;font-size:.72rem;font-weight:600}
+.fiv-badge i{font-size:.62rem}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:3rem 5% 1.8rem;padding-bottom:5rem}
+.fg2{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem}
+.fl2{font-family:var(--font-head);font-size:1.1rem;font-weight:800;color:var(--white);display:flex;align-items:center;gap:.38rem;margin-bottom:.48rem;cursor:pointer}
+.flm{width:24px;height:24px;background:linear-gradient(135deg,var(--green),#00B0FF);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:900;color:var(--bg)}
+.fl2 span{color:var(--green)}
+.fd{color:var(--muted);font-size:.74rem;line-height:1.65;max-width:200px;margin-bottom:.9rem}
+.fdom{font-size:.68rem;color:var(--green);margin-bottom:.85rem}
+.fdom a{color:var(--green);text-decoration:none}
+.f-socs{display:flex;flex-wrap:wrap;gap:.38rem}
+.fsoc{width:28px;height:28px;border-radius:5px;background:var(--green3);border:1px solid rgba(0,230,118,.15);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.7rem;text-decoration:none;transition:.2s;cursor:pointer}
+.fsoc:hover{color:var(--green);transform:translateY(-2px)}
+.fcl h4{font-family:var(--font-head);font-size:.62rem;font-weight:700;color:var(--white);margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.1em}
+.fcl ul{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.fcl ul li a{color:var(--muted);font-size:.73rem;text-decoration:none;transition:.2s;cursor:pointer}
+.fcl ul li a:hover{color:var(--green)}
+.fbot{border-top:1px solid var(--border);padding-top:1.1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;max-width:1280px;margin:0 auto;font-size:.65rem;color:var(--muted)}
+.fbot a{color:var(--green);text-decoration:none}
+.footer-live{display:flex;align-items:center;gap:.38rem;font-size:.65rem;color:var(--green);margin-top:.75rem}
+.footer-live span{width:5px;height:5px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;flex-shrink:0}
+@media(max-width:900px){.fg2{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.fg2{grid-template-columns:1fr}.fbot{flex-direction:column;text-align:center}}
+
+/* ANIMATIONS */
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.fi{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
+.fi.v{opacity:1;transform:translateY(0)}
+.fi2{opacity:0;transform:translateY(16px);transition:opacity .5s .08s,transform .5s .08s}
+.fi2.v{opacity:1;transform:translateY(0)}
+.fi3{opacity:0;transform:translateY(16px);transition:opacity .5s .16s,transform .5s .16s}
+.fi3.v{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE NAV */
+@media(max-width:1024px){.nav-links,.nav-end{display:none}.hbg{display:flex}}
+@media(max-width:768px){
+  nav{top:30px}.hero{padding:8rem 5% 4rem}
+  h1.ht{font-size:2.3rem;letter-spacing:-1px}
+  .btn-row{flex-direction:column;align-items:flex-start}
+  .trust-inner{flex-direction:column;align-items:flex-start}
+  .topbar{padding:.4rem 5%;font-size:.65rem}
+  .pop-row{grid-template-columns:1fr}
+  .sbb span{display:none}
+  .sb-live,.sb-t2{display:none}
+  footer{padding-bottom:6rem}
+}
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div id="spb"></div>
+
+<!-- FLOAT BUTTONS -->
+<div class="float-btns" id="floatBtns">
+  <a class="fb fb-wa" href="https://wa.me/919735125180?text=Hi+Samir!+I+need+help+with+my+website" target="_blank"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+  <a class="fb fb-fiv" href="https://www.fiverr.com/s/AyALEjR" target="_blank"><span style="font-weight:900;font-family:var(--font-head)">f</span>Fiverr</a>
+</div>
+
+<!-- WA QUICK PANEL -->
+<div id="waq">
+  <button class="wq-close" onclick="document.getElementById('waq').classList.remove('show')">✕</button>
+  <div class="wq-hi">👋 Hi, I'm Samir! How can I help?</div>
+  <div class="wq-msg">Pick a topic — I'll reply instantly on WhatsApp:</div>
+  <div class="wq-opts">
+    <a class="wq-o" href="https://wa.me/919735125180?text=Hi+Samir!+I+need+a+free+website+audit" target="_blank">🔍 Free Website Audit</a>
+    <a class="wq-o" href="https://wa.me/919735125180?text=Hi+Samir!+I+need+a+cleaning+business+website" target="_blank">🧼 Cleaning Business Site</a>
+    <a class="wq-o" href="https://wa.me/919735125180?text=Hi+Samir!+I+need+a+WordPress+website" target="_blank">⚙️ WordPress Website</a>
+    <a class="wq-o" href="https://wa.me/919735125180?text=Hi+Samir!+I+want+to+discuss+pricing" target="_blank">💰 Pricing & Packages</a>
+    <a class="wq-o" href="https://wa.me/919735125180?text=Hi+Samir!+I+have+a+question" target="_blank">💬 General Question</a>
+  </div>
+</div>
+
+<!-- POPUP (right side) -->
+<div id="popup" onclick="popClickOut(event)">
+  <div class="pop-box">
+    <div class="pop-bar"></div>
+    <button class="pop-close" onclick="closePopup()">✕</button>
+    <div class="pop-body">
+      <div class="pop-tabs">
+        <button class="pop-tab on" id="tab-audit" onclick="switchTab('audit')">🔍 Free Audit</button>
+        <button class="pop-tab" id="tab-quote" onclick="switchTab('quote')">💬 Get Quote</button>
+      </div>
+      <!-- AUDIT -->
+      <div id="mode-audit">
+        <div class="pop-badge"><span class="dot"></span>100% Free · No Credit Card · samirsk.com</div>
+        <div class="pop-title">Get Your FREE Website Audit ⚡</div>
+        <div class="pop-sub">Find out why your site isn't getting bookings — <strong style="color:var(--white)">personalised report, free.</strong></div>
+        <div class="audit-list">
+          <div class="al-label">What you'll receive:</div>
+          <div class="al-item"><i class="fas fa-check-circle"></i>Identify what's killing your leads</div>
+          <div class="al-item"><i class="fas fa-check-circle"></i>Get a custom fix plan (free)</div>
+          <div class="al-item"><i class="fas fa-check-circle"></i>Speed score + mobile issues</div>
+          <div class="al-item"><i class="fas fa-check-circle"></i>SEO gaps stopping Google ranking</div>
+          <div class="al-item"><i class="fas fa-check-circle"></i>Reply within 24 hours</div>
+        </div>
+        <div class="pop-form">
+          <div class="pop-row">
+            <input class="pop-inp" type="text" id="a-name" placeholder="Your Name">
+            <input class="pop-inp" type="email" id="a-email" placeholder="Email Address">
+          </div>
+          <input class="pop-inp" type="url" id="a-url" placeholder="Your Website URL">
+          <select class="pop-sel" id="a-type">
+            <option value="">Business Type</option>
+            <option>Residential Cleaning</option>
+            <option>Commercial Cleaning</option>
+            <option>End of Tenancy Cleaning</option>
+            <option>Window Cleaning</option>
+            <option>Carpet Cleaning</option>
+            <option>Other Cleaning Business</option>
+          </select>
+          <button class="pop-submit" onclick="submitAudit(this)"><i class="fas fa-search"></i>Send My Free Audit →</button>
+        </div>
+        <div class="pop-trust">
+          <div class="pti"><i class="fas fa-bolt"></i>Within 24hrs</div>
+          <div class="pti"><i class="fas fa-lock"></i>No strings</div>
+          <div class="pti"><i class="fas fa-star"></i>5.0 rated</div>
+        </div>
+      </div>
+      <!-- QUOTE -->
+      <div id="mode-quote" style="display:none">
+        <div class="pop-badge"><span class="dot"></span>Free Quote · Reply in 24 Hours</div>
+        <div class="pop-title">Get a Free Quote ⚡</div>
+        <div class="pop-sub">Tell me what you need — I'll send a clear plan and honest price.</div>
+        <div class="pop-form">
+          <div class="pop-row">
+            <input class="pop-inp" type="text" id="q-name" placeholder="Your Name">
+            <input class="pop-inp" type="text" id="q-contact" placeholder="WhatsApp or Email">
+          </div>
+          <select class="pop-sel" id="q-service">
+            <option value="">What do you need?</option>
+            <option>Cleaning Business Website</option>
+            <option>WordPress Website</option>
+            <option>Landing Page</option>
+            <option>Website Redesign</option>
+            <option>Lead Generation Setup</option>
+            <option>Speed / Bug Fix</option>
+            <option>SEO Setup</option>
+            <option>Other</option>
+          </select>
+          <select class="pop-sel" id="q-budget">
+            <option value="">Budget range?</option>
+            <option>Under $200</option>
+            <option>$200 – $500</option>
+            <option>$500 – $1,000</option>
+            <option>$1,000+</option>
+            <option>Not sure yet</option>
+          </select>
+          <button class="pop-submit" onclick="submitQuote(this)"><i class="fas fa-paper-plane"></i>Send Quote Request</button>
+        </div>
+        <div class="pop-trust">
+          <div class="pti"><i class="fas fa-bolt"></i>24hr reply</div>
+          <div class="pti"><i class="fas fa-lock"></i>Confidential</div>
+          <div class="pti"><i class="fas fa-star"></i>5.0 rated</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXIT TOAST -->
+<div id="etst">
+  <div class="et-ico"><i class="fas fa-search"></i></div>
+  <div class="et-txt">
+    <div class="et-t">Before you go — free audit? 🔍</div>
+    <div class="et-s">Samir will check your site & show you why you're losing leads.</div>
+  </div>
+  <button class="et-btn" onclick="openAudit();closeExit()">Claim Free Audit</button>
+  <button class="et-x" onclick="closeExit()">✕</button>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="tb-left">
+    <span class="tb-pulse"></span>
+    <span>🔍 Free Website Audit by Samir SK — Find out why you're losing bookings.</span>
+    <button class="tb-cta" onclick="openAudit()">Claim Free Audit →</button>
+  </div>
+  <div class="tb-right">
+    <a class="tb-btn tb-wa" href="https://wa.me/919735125180?text=Hi+Samir!" target="_blank"><i class="fab fa-whatsapp"></i>WhatsApp Samir</a>
+    <a class="tb-btn tb-fiv" href="https://www.fiverr.com/samirdm" target="_blank"><span style="font-weight:900;font-family:var(--font-head)">f</span>Fiverr</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="ni">
+    <div class="logo" onclick="showPage('home')">
+      <div class="lmark">S</div>
+      <div class="logo-txt">Samir <span>SK</span></div>
+    </div>
+    <ul class="nav-links">
+      <li><a class="nl on" data-p="home" onclick="showPage('home')">Home</a></li>
+      <li><a class="nl" data-p="about" onclick="showPage('about')">About</a></li>
+      <li class="hasdrop">
+        <a class="nl" data-p="services" onclick="showPage('services')">Services <i class="fas fa-chevron-down" style="font-size:.5rem;opacity:.6"></i></a>
+        <div class="drop">
+          <a onclick="showPage('s-clean')"><i class="fas fa-broom"></i>Cleaning Websites</a>
+          <a onclick="showPage('s-web')"><i class="fas fa-desktop"></i>Website Design</a>
+          <a onclick="showPage('s-wp')"><i class="fab fa-wordpress"></i>WordPress Dev</a>
+          <a onclick="showPage('s-leads')"><i class="fas fa-chart-line"></i>Lead Generation</a>
+          <a onclick="showPage('s-maint')"><i class="fas fa-tools"></i>Maintenance</a>
+        </div>
+      </li>
+      <li><a class="nl" data-p="portfolio" onclick="showPage('portfolio')">Portfolio</a></li>
+      <li><a class="nl" data-p="blog" onclick="showPage('blog')">Blog</a></li>
+      <li><a class="nl" data-p="hire" onclick="showPage('hire')">Hire Me</a></li>
+      <li><a class="nl" data-p="contact" onclick="showPage('contact')">Contact</a></li>
+    </ul>
+    <div class="nav-end">
+      <a class="n-fiv" href="https://www.fiverr.com/samirdm" target="_blank"><span style="font-weight:900;font-family:var(--font-head);font-size:.88rem">f</span>Fiverr</a>
+      <button class="n-cta" onclick="openAudit()">Free Audit →</button>
+    </div>
+    <div class="hbg" onclick="toggleMob()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mob" id="mob">
+  <button class="mob-close" onclick="toggleMob()">✕</button>
+  <a onclick="showPage('home');toggleMob()">Home</a>
+  <a onclick="showPage('about');toggleMob()">About</a>
+  <a onclick="showPage('services');toggleMob()">Services</a>
+  <a onclick="showPage('portfolio');toggleMob()">Portfolio</a>
+  <a onclick="showPage('blog');toggleMob()">Blog</a>
+  <a onclick="showPage('hire');toggleMob()">Hire Me</a>
+  <a onclick="showPage('contact');toggleMob()">Contact</a>
+  <button class="btn-g" onclick="openAudit();toggleMob()">Get Free Audit →</button>
+</div>
+
+<!-- STICKY BAR -->
+<div id="sbar">
+  <div class="sb-l">
+    <div class="sb-av">S</div>
+    <div>
+      <div class="sb-t1">Is your website losing leads? Find out — free.</div>
+      <div class="sb-t2">Free audit · No cost · Reply in 24 hours · samirsk.com</div>
+    </div>
+    <div class="sb-live"><span></span>Available Now</div>
+  </div>
+  <div class="sb-btns">
+    <button class="sbb sbb-g" onclick="openAudit()"><i class="fas fa-search"></i><span>Free Audit</span></button>
+    <a class="sbb sbb-w" href="https://wa.me/919735125180?text=Hi+Samir!" target="_blank"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
+    <a class="sbb sbb-f" href="https://www.fiverr.com/s/AyALEjR" target="_blank"><span style="font-weight:900;font-family:var(--font-head)">f</span><span>Fiverr</span></a>
+  </div>
+  <button class="sb-x" onclick="closeSbar()">✕</button>
+</div>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div id="page-home" class="page active">
+
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <!-- LEFT -->
+    <div class="hero-inner">
+      <div>
+        <div class="h-badge fi"><span class="h-badge-dot"></span>🏆 #1 Website Agency for Cleaning Businesses</div>
+        <h1 class="ht fi2">
+          I Build Websites That Get<br>
+          <span class="hg">Cleaning Businesses</span><br>
+          More Bookings.
+        </h1>
+        <p class="h-sub fi3">Done-for-you websites that turn visitors into paying customers — built exclusively for cleaning businesses in UK, USA & Australia.</p>
+        <div class="bchips fi">
+          <span class="bchip bc-g"><i class="fas fa-check" style="font-size:.58rem"></i>More Bookings</span>
+          <span class="bchip bc-b"><i class="fas fa-check" style="font-size:.58rem"></i>Ranks on Google</span>
+          <span class="bchip bc-b"><i class="fas fa-check" style="font-size:.58rem"></i>Mobile Perfect</span>
+          <span class="bchip bc-a"><i class="fas fa-check" style="font-size:.58rem"></i>7–14 Day Delivery</span>
+          <span class="bchip bc-g"><i class="fas fa-check" style="font-size:.58rem"></i>Unlimited Revisions</span>
+        </div>
+        <div class="btn-row fi2">
+          <button class="btn-g" onclick="openAudit()"><i class="fas fa-search"></i>Get Free Audit</button>
+          <button class="btn-o" onclick="showPage('contact')"><i class="fas fa-phone"></i>Book a Call</button>
+          <a class="btn-wa" href="https://wa.me/919735125180?text=Hi+Samir!+I+want+a+cleaning+business+website" target="_blank"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+        </div>
+        <div class="fiv-strip fi3">
+          <div class="fiv-ico">f</div>
+          <div class="fiv-txt">
+            <div class="fl">🆕 New on Fiverr · Special Intro Pricing — Limited Spots</div>
+            <div class="fv">Secure payment · Buyer protection · Fast delivery</div>
+          </div>
+          <a class="fiv-btn" href="https://www.fiverr.com/s/AyALEjR" target="_blank">Order Gig →</a>
+        </div>
+        <div class="h-trust fi">
+          <div class="h-avs"><div class="h-av">S</div><div class="h-av">R</div><div class="h-av">K</div><div class="h-av">M</div></div>
+          <div><div class="h-stars">★★★★★</div><div class="h-trust-txt"><strong>Trusted by 10+ cleaning businesses</strong> — UK · USA · Australia</div></div>
+        </div>
+      </div>
+      <!-- RIGHT DASHBOARD -->
+      <div class="hero-right fi3">
+        <div class="vcard">
+          <div class="vh">
+            <span class="vh-t">📊 Samir SK · Live Results</span>
+            <span class="vh-live"><span></span>Available Now</span>
+          </div>
+          <div class="vb">
+            <div class="vmr">
+              <div class="vm"><div class="vmn g">10+</div><div class="vml">Projects</div></div>
+              <div class="vm"><div class="vmn b">100%</div><div class="vml">On Time</div></div>
+              <div class="vm"><div class="vmn a">5★</div><div class="vml">Rating</div></div>
+            </div>
+            <div class="vbars">
+              <div class="vbar-row"><div class="vbt"><span>Cleaning Business Sites</span><span>97%</span></div><div class="vbb"><div class="vbf" style="width:97%"></div></div></div>
+              <div class="vbar-row"><div class="vbt"><span>Lead Generation</span><span>93%</span></div><div class="vbb"><div class="vbf" style="width:93%"></div></div></div>
+              <div class="vbar-row"><div class="vbt"><span>WordPress Dev</span><span>95%</span></div><div class="vbb"><div class="vbf" style="width:95%"></div></div></div>
+            </div>
+            <div class="vprojs">
+              <div class="vproj"><div class="vpl"><div class="vpico" style="background:rgba(0,230,118,.1);color:var(--green)">🧼</div><div><div class="vpn">SparkClean Website</div><div class="vpt">+35% more bookings</div></div></div><span class="vbdg vbdg-g">Live</span></div>
+              <div class="vproj"><div class="vpl"><div class="vpico" style="background:rgba(59,130,246,.1);color:#60A5FA">🏢</div><div><div class="vpn">ProClean Services</div><div class="vpt">3x quote requests</div></div></div><span class="vbdg vbdg-b">Delivered</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="vchip vchip1"><span class="vchip-dot" style="background:var(--green)"></span>Samir is Online</div>
+        <div class="vchip vchip2"><i class="fas fa-bolt" style="color:#60A5FA;font-size:.6rem"></i>7-Day Delivery</div>
+      </div>
+    </div>
+    <!-- TICKER -->
+    <div class="ticker-wrap" style="position:absolute;bottom:0;left:0;right:0">
+      <div class="ticker"><span class="tg">Cleaning Website Design</span><span class="tg">WordPress Development</span><span class="tg">Lead Generation</span><span class="tg">Local SEO</span><span class="tg">Booking Systems</span><span class="tg">Mobile-First Design</span><span class="tg">Conversion Optimisation</span><span class="tg">UK · USA · Australia</span><span class="tg">5★ Rated</span><span class="tg">Fast Delivery</span><span class="tg">Unlimited Revisions</span><span class="tg">Cleaning Website Design</span><span class="tg">WordPress Development</span><span class="tg">Lead Generation</span><span class="tg">Local SEO</span><span class="tg">Booking Systems</span><span class="tg">Mobile-First Design</span><span class="tg">Conversion Optimisation</span><span class="tg">UK · USA · Australia</span><span class="tg">5★ Rated</span><span class="tg">Fast Delivery</span><span class="tg">Unlimited Revisions</span></div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar fi">
+    <div class="trust-inner">
+      <span class="trust-label">Trusted by cleaning businesses across</span>
+      <div class="trust-logos">
+        <span class="trust-logo">🇬🇧 United Kingdom</span>
+        <span class="trust-logo">🇺🇸 United States</span>
+        <span class="trust-logo">🇦🇺 Australia</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:.5rem;margin-left:auto">
+        <span class="stars-g">★★★★★</span>
+        <span style="font-size:.75rem;color:var(--muted)">5.0 rated · Fiverr verified</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS BAND -->
+  <div class="sband fi">
+    <div class="sbi">
+      <div><div class="sbn"><b>10</b>+</div><div class="sbl">Projects Done</div></div>
+      <div><div class="sbn"><b>5</b>★</div><div class="sbl">Avg Rating</div></div>
+      <div><div class="sbn"><b>3</b></div><div class="sbl">Countries</div></div>
+      <div><div class="sbn"><b>100</b>%</div><div class="sbl">On-Time Delivery</div></div>
+    </div>
+  </div>
+
+  <!-- SOCIAL STRIP -->
+  <div class="social-strip fi">
+    <div class="ss-in">
+      <div><div class="ss-name">Samir SK</div><div class="ss-sub">Find me on social media · samirsk.com</div></div>
+      <div class="ss-socs">
+        <a class="soc-btn" href="https://wa.me/919735125180" target="_blank"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+        <a class="soc-btn" href="https://www.linkedin.com/in/samir-sk" target="_blank"><i class="fab fa-linkedin-in"></i>LinkedIn</a>
+        <a class="soc-btn" href="https://www.fiverr.com/samirdm" target="_blank"><span style="font-weight:900">f</span>Fiverr</a>
+        <a class="soc-btn" href="mailto:hello@samirsk.com"><i class="fas fa-envelope"></i>Email</a>
+      </div>
+      <div class="ss-stats">
+        <div class="ss-stat"><div class="n"><b>10</b>+</div><div class="l">Projects</div></div>
+        <div class="ss-stat"><div class="n"><b>5</b>★</div><div class="l">Rating</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM → SOLUTION -->
+  <div style="background:var(--bg2)"><div class="wrap"><div class="sec">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center">
+      <div>
+        <div class="sec-label fi">The Problem</div>
+        <h2 class="sec-title fi2">Is Your Cleaning Website <em>Costing You Clients?</em></h2>
+        <p class="sec-sub fi3">Most cleaning websites look fine — but don't convert. Every day without a high-converting site means lost bookings.</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.85rem">
+          <li class="fi" style="display:flex;gap:.9rem;padding:1.1rem;background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.12);border-radius:10px;font-size:.88rem"><span style="flex-shrink:0;font-size:1.1rem">😰</span><div><strong style="color:var(--white)">No calls, no bookings</strong> — people visit and leave without contacting you</div></li>
+          <li class="fi2" style="display:flex;gap:.9rem;padding:1.1rem;background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.12);border-radius:10px;font-size:.88rem"><span style="flex-shrink:0;font-size:1.1rem">📱</span><div><strong style="color:var(--white)">Broken on mobile</strong> — over 70% of clients search on phones</div></li>
+          <li class="fi3" style="display:flex;gap:.9rem;padding:1.1rem;background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.12);border-radius:10px;font-size:.88rem"><span style="flex-shrink:0;font-size:1.1rem">⏳</span><div><strong style="color:var(--white)">Loads too slowly</strong> — slow sites lose clients in 3 seconds</div></li>
+          <li class="fi" style="display:flex;gap:.9rem;padding:1.1rem;background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.12);border-radius:10px;font-size:.88rem"><span style="flex-shrink:0;font-size:1.1rem">🚫</span><div><strong style="color:var(--white)">No clear CTA</strong> — visitors don't know what to do next</div></li>
+        </ul>
+      </div>
+      <div>
+        <div class="sec-label fi">The Solution</div>
+        <h2 class="sec-title fi2">Websites Built to <em>Convert</em></h2>
+        <p class="sec-sub fi3">I build every page with one goal: turning visitors into paying cleaning clients.</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.85rem">
+          <li class="fi" style="display:flex;gap:.9rem;padding:1.1rem;background:var(--green3);border:1px solid rgba(0,230,118,.2);border-radius:10px;font-size:.88rem"><span style="color:var(--green);flex-shrink:0;font-size:1.1rem">✓</span><div><strong style="color:var(--white)">Conversion-first design</strong> — every element guides visitors to book</div></li>
+          <li class="fi2" style="display:flex;gap:.9rem;padding:1.1rem;background:var(--green3);border:1px solid rgba(0,230,118,.2);border-radius:10px;font-size:.88rem"><span style="color:var(--green);flex-shrink:0;font-size:1.1rem">✓</span><div><strong style="color:var(--white)">Mobile-perfect</strong> — flawless on every phone and tablet</div></li>
+          <li class="fi3" style="display:flex;gap:.9rem;padding:1.1rem;background:var(--green3);border:1px solid rgba(0,230,118,.2);border-radius:10px;font-size:.88rem"><span style="color:var(--green);flex-shrink:0;font-size:1.1rem">✓</span><div><strong style="color:var(--white)">Lightning fast</strong> — loads in under 3 seconds</div></li>
+          <li class="fi" style="display:flex;gap:.9rem;padding:1.1rem;background:var(--green3);border:1px solid rgba(0,230,118,.2);border-radius:10px;font-size:.88rem"><span style="color:var(--green);flex-shrink:0;font-size:1.1rem">✓</span><div><strong style="color:var(--white)">Strategic CTAs</strong> — clear buttons that get clicked every time</div></li>
+        </ul>
+        <button class="btn-g fi2" style="margin-top:1.8rem" onclick="openAudit()"><i class="fas fa-search"></i>Get Free Audit First</button>
+      </div>
+    </div>
+    <style>@media(max-width:900px){.ps-r{grid-template-columns:1fr!important}}</style>
+  </div></div></div>
+
+  <!-- CTA 1 -->
+  <div class="ctab fi">
+    <div class="ctab-in">
+      <h3>Ready to Get More Cleaning Bookings?</h3>
+      <p>Join cleaning businesses who already get more clients from their website every month.</p>
+      <div class="ctab-btns">
+        <button class="btn-g" onclick="openAudit()"><i class="fas fa-search"></i>Get Free Audit</button>
+        <a class="btn-wa" href="https://wa.me/919735125180?text=Hi+Samir!+I+need+a+cleaning+website" target="_blank"><i class="fab fa-whatsapp"></i>WhatsApp Samir</a>
+        <button class="btn-o" onclick="showPage('services')">See Services →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <div class="wrap"><div class="sec">
+    <div class="center fi"><div class="sec-label" style="justify-content:center">My Services</div><h2 class="sec-title">One Expert. <em>Everything You Need.</em></h2><p class="sec-sub">5 service areas built around one goal — getting your cleaning business more clients.</p></div>
+    <div class="svgrid">
+      <div class="svc fi" onclick="showPage('s-clean')"><div class="svc-n">01</div><div class="svc-i"><i class="fas fa-broom"></i></div><div class="svc-t">🧼 Cleaning Website Solutions</div><div class="svc-d">Done-for-you websites that get cleaning businesses more bookings. My #1 specialty.</div><span class="svc-arr">5 services <i class="fas fa-arrow-right"></i></span></div>
+      <div class="svc fi2" onclick="showPage('s-web')"><div class="svc-n">02</div><div class="svc-i"><i class="fas fa-desktop"></i></div><div class="svc-t">Website Design</div><div class="svc-d">Custom, mobile-first designs built to convert visitors into enquiries and bookings.</div><span class="svc-arr">4 services <i class="fas fa-arrow-right"></i></span></div>
+      <div class="svc fi3" onclick="showPage('s-wp')"><div class="svc-n">03</div><div class="svc-i"><i class="fab fa-wordpress"></i></div><div class="svc-t">WordPress Development</div><div class="svc-d">Full WordPress builds, speed fixes, Figma to WP, theme customisation.</div><span class="svc-arr">6 services <i class="fas fa-arrow-right"></i></span></div>
+      <div class="svc fi" onclick="showPage('s-leads')"><div class="svc-n">04</div><div class="svc-i"><i class="fas fa-chart-line"></i></div><div class="svc-t">Lead Generation</div><div class="svc-d">Systems that bring a steady stream of new cleaning clients every month.</div><span class="svc-arr">5 services <i class="fas fa-arrow-right"></i></span></div>
+      <div class="svc fi2" onclick="showPage('s-maint')"><div class="svc-n">05</div><div class="svc-i"><i class="fas fa-tools"></i></div><div class="svc-t">Maintenance & Support</div><div class="svc-d">Monthly care — updates, security, backups, hosting. Site always online.</div><span class="svc-arr">4 services <i class="fas fa-arrow-right"></i></span></div>
+      <div class="svc fi3" style="cursor:default;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.9rem;text-align:center">
+        <div style="font-size:.78rem;color:var(--muted);line-height:1.6">Not sure? Tell me your goal — I'll recommend exactly what will work.</div>
+        <button class="btn-g" onclick="openAudit()" style="font-size:.75rem;padding:.6rem 1.1rem"><i class="fas fa-search"></i>Free Audit</button>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- PORTFOLIO PREVIEW -->
+  <div style="background:var(--bg2)"><div class="wrap"><div class="sec">
+    <div class="sec-label fi">Portfolio</div>
+    <h2 class="sec-title fi2">Real Websites. <em>Real Results.</em></h2>
+    <p class="sec-sub fi3">Every site built with one goal — getting more bookings for cleaning businesses.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem">
+      <div class="fi" style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:.2s" onmouseenter="this.style.borderColor='rgba(0,230,118,.28)'" onmouseleave="this.style.borderColor='var(--border)'">
+        <div style="height:140px;background:linear-gradient(135deg,var(--bg3),var(--bg2));display:flex;align-items:center;justify-content:center;font-size:3rem;border-bottom:1px solid var(--border)">🧼</div>
+        <div style="padding:1.2rem"><div style="font-size:.65rem;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.35rem">Residential Cleaning · UK</div><div style="font-family:var(--font-head);font-size:.9rem;font-weight:700;color:var(--white);margin-bottom:.4rem">SparkClean London</div><div style="font-size:.78rem;color:var(--muted);margin-bottom:.8rem">Redesign + booking system + local SEO.</div><div style="display:inline-flex;align-items:center;gap:.4rem;background:var(--green3);border:1px solid rgba(0,230,118,.2);color:var(--green);font-size:.72rem;font-weight:700;padding:.28rem .75rem;border-radius:50px">⬆ +35% More Bookings</div></div>
+      </div>
+      <div class="fi2" style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:.2s" onmouseenter="this.style.borderColor='rgba(0,230,118,.28)'" onmouseleave="this.style.borderColor='var(--border)'">
+        <div style="height:140px;background:linear-gradient(135deg,var(--bg3),var(--bg2));display:flex;align-items:center;justify-content:center;font-size:3rem;border-bottom:1px solid var(--border)">🏢</div>
+        <div style="padding:1.2rem"><div style="font-size:.65rem;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.35rem">Commercial Cleaning · USA</div><div style="font-family:var(--font-head);font-size:.9rem;font-weight:700;color:var(--white);margin-bottom:.4rem">ProClean Services USA</div><div style="font-size:.78rem;color:var(--muted);margin-bottom:.8rem">Lead gen landing page + follow-up system.</div><div style="display:inline-flex;align-items:center;gap:.4rem;background:var(--green3);border:1px solid rgba(0,230,118,.2);color:var(--green);font-size:.72rem;font-weight:700;padding:.28rem .75rem;border-radius:50px">⬆ 3x Quote Requests</div></div>
+      </div>
+      <div class="fi3" style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:.2s" onmouseenter="this.style.borderColor='rgba(0,230,118,.28)'" onmouseleave="this.style.borderColor='var(--border)'">
+        <div style="height:140px;background:linear-gradient(135deg,var(--bg3),var(--bg2));display:flex;align-items:center;justify-content:center;font-size:3rem;border-bottom:1px solid var(--border)">🔑</div>
+        <div style="padding:1.2rem"><div style="font-size:.65rem;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.35rem">End of Tenancy · Australia</div><div style="font-family:var(--font-head);font-size:.9rem;font-weight:700;color:var(--white);margin-bottom:.4rem">FreshStart Cleaning AU</div><div style="font-size:.78rem;color:var(--muted);margin-bottom:.8rem">New conversion-focused site from scratch.</div><div style="display:inline-flex;align-items:center;gap:.4rem;background:var(--green3);border:1px solid rgba(0,230,118,.2);color:var(--green);font-size:.72rem;font-weight:700;padding:.28rem .75rem;border-radius:50px">⬆ WhatsApp Doubled</div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem"><button class="btn-o fi" onclick="showPage('portfolio')">View Full Portfolio →</button></div>
+  </div></div></div>
+
+  <!-- PROCESS -->
+  <div class="wrap"><div class="sec">
+    <div class="center fi"><div class="sec-label" style="justify-content:center">How It Works</div><h2 class="sec-title">Simple 4-Step Process. <em>Zero Stress.</em></h2><p class="sec-sub">No jargon. No surprises. You'll know exactly what's happening at every stage.</p></div>
+    <div class="pgrid">
+      <div class="pc fi"><div class="pn">1</div><div class="pt2">Tell Me Your Goal</div><div class="pd">A quick message or free call. Tell me what your business needs in plain English.</div></div>
+      <div class="pc fi2"><div class="pn">2</div><div class="pt2">I Design & Plan</div><div class="pd">Mockups and a clear project plan. You approve before anything is built.</div></div>
+      <div class="pc fi3"><div class="pn">3</div><div class="pt2">Build & Review</div><div class="pd">I build your site and share updates. Revisions until every detail is perfect.</div></div>
+      <div class="pc fi"><div class="pn">4</div><div class="pt2">Launch & Support</div><div class="pd">Go live with confidence. I stay for support, SEO, and ongoing care.</div></div>
+    </div>
+    <div style="text-align:center;margin-top:1.75rem"><button class="btn-g fi" onclick="openAudit()"><i class="fas fa-rocket"></i>Start Now — Step 1 is Free</button></div>
+  </div></div>
+
+  <!-- FIVERR SECTION -->
+  <div style="background:var(--bg2)"><div class="wrap"><div class="sec">
+    <div class="fiv-section fi">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center">
+        <div>
+          <div class="sec-label">Fiverr</div>
+          <h2 class="sec-title" style="font-size:clamp(1.5rem,2.8vw,2.2rem)">New on Fiverr — <em>Special Intro Pricing</em></h2>
+          <p style="color:var(--muted);font-size:.88rem;line-height:1.72;margin-bottom:1.2rem">Get a premium cleaning business website at launch price. Secure payment. Full buyer protection. Limited spots available.</p>
+          <div class="fiv-badges">
+            <span class="fiv-badge"><i class="fas fa-shield-alt"></i>Secure Payment via Fiverr</span>
+            <span class="fiv-badge"><i class="fas fa-bolt"></i>Fast Delivery Guaranteed</span>
+            <span class="fiv-badge"><i class="fas fa-check-circle"></i>100% Buyer Protection</span>
+            <span class="fiv-badge"><i class="fas fa-redo"></i>Unlimited Revisions</span>
+          </div>
+          <div class="btn-row" style="margin-top:1.2rem">
+            <a class="btn-g" href="https://www.fiverr.com/samirdm" target="_blank"><span style="font-weight:900">f</span>View Fiverr Profile →</a>
+            <a class="btn-o" href="https://www.fiverr.com/s/AyALEjR" target="_blank">Order This Gig →</a>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(0,230,118,.15);border-radius:12px;padding:1.75rem;text-align:center">
+          <div style="width:60px;height:60px;background:#1AC380;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:900;color:#fff;font-size:1.8rem;margin:0 auto 1rem">f</div>
+          <div style="font-family:var(--font-head);font-size:1.1rem;font-weight:800;color:var(--white);margin-bottom:.3rem">fiverr.com/samirdm</div>
+          <div style="font-size:.75rem;color:var(--muted);margin-bottom:1rem">Web Design for Cleaning Businesses</div>
+          <div style="display:flex;justify-content:center;gap:1rem;margin-bottom:1rem">
+            <div style="text-align:center"><div style="font-family:var(--font-head);font-size:1.5rem;font-weight:800;color:var(--green)">5★</div><div style="font-size:.65rem;color:var(--muted)">Rating</div></div>
+            <div style="text-align:center"><div style="font-family:var(--font-head);font-size:1.5rem;font-weight:800;color:#60A5FA">New</div><div style="font-size:.65rem;color:var(--muted)">Seller</div></div>
+            <div style="text-align:center"><div style="font-family:var(--font-head);font-size:1.5rem;font-weight:800;color:var(--amber)">Fast</div><div style="font-size:.65rem;color:var(--muted)">Delivery</div></div>
+          </div>
+          <a class="btn-g" href="https://www.fiverr.com/s/AyALEjR" target="_blank" style="width:100%;justify-content:center"><span style="font-weight:900">f</span>Order Now — Intro Price</a>
+        </div>
+      </div>
+    </div>
+  </div></div></div>
+
+  <!-- TESTIMONIALS -->
+  <div class="wrap"><div class="sec">
+    <div class="center fi"><div class="sec-label" style="justify-content:center">Testimonials</div><h2 class="sec-title">Real Businesses. <em>Real Results.</em></h2></div>
+    <div class="tgrid">
+      <div class="tc fi"><div class="tc-stars">★★★★★</div><div class="tc-q">"Samir built my cleaning company website in 7 days. We now get 35% more booking requests. Best investment I made for my business!"</div><div class="tc-a"><div class="tc-av">S</div><div><div class="tc-n">Sarah Mitchell</div><div class="tc-r">Owner, SparkClean Services 🇬🇧</div></div></div></div>
+      <div class="tc fi2"><div class="tc-stars">★★★★★</div><div class="tc-q">"WordPress site went live in 7 days. Quote requests doubled in the first month. Samir knows exactly what cleaning businesses need."</div><div class="tc-a"><div class="tc-av">R</div><div><div class="tc-n">Rahman Al-Farouq</div><div class="tc-r">Owner, CleanPro USA 🇺🇸</div></div></div></div>
+      <div class="tc fi3"><div class="tc-stars">★★★★★</div><div class="tc-q">"My phone doesn't stop ringing now. Samir built a site that actually gets me cleaning clients — not just one that looks nice."</div><div class="tc-a"><div class="tc-av">K</div><div><div class="tc-n">Kamal Hossain</div><div class="tc-r">Founder, FreshClean AU 🇦🇺</div></div></div></div>
+    </div>
+  </div></div>
+
+  <!-- FAQ -->
+  <div style="background:var(--bg2)"><div class="wrap"><div class="sec">
+    <div class="center fi"><div class="sec-label" style="justify-content:center">FAQ</div><h2 class="sec-title">Common Questions <em>Answered</em></h2></div>
+    <div class="fwrap">
+      <div class="faq fi" onclick="tFaq(this)"><div class="ftop"><span class="fq">How long does it take to build my website?</span><i class="fas fa-plus fico"></i></div><div class="fans">7–14 days depending on the project size. A cleaning business website typically takes 7–10 days. I always deliver on or before the agreed date — guaranteed.</div></div>
+      <div class="faq fi" onclick="tFaq(this)"><div class="ftop"><span class="fq">How much does it cost?</span><i class="fas fa-plus fico"></i></div><div class="fans">Starts from introductory pricing on Fiverr. Check fiverr.com/samirdm for current packages. Every project gets a free quote after a short discovery call.</div></div>
+      <div class="faq fi" onclick="tFaq(this)"><div class="ftop"><span class="fq">Will I actually get more bookings?</span><i class="fas fa-plus fico"></i></div><div class="fans">Every site is built to convert. Results vary but the strategy is proven — clients typically see a noticeable increase in enquiries within the first 30 days.</div></div>
+      <div class="faq fi" onclick="tFaq(this)"><div class="ftop"><span class="fq">Do you offer support after launch?</span><i class="fas fa-plus fico"></i></div><div class="fans">Yes. Maintenance packages available. I also provide a free walkthrough after launch so you can manage the site yourself if needed.</div></div>
+      <div class="faq fi" onclick="tFaq(this)"><div class="ftop"><span class="fq">Why only cleaning businesses?</span><i class="fas fa-plus fico"></i></div><div class="fans">Niche focus = better results. I know exactly what makes cleaning websites convert — the layout, the copy, the trust signals, the CTAs. A generalist can't match that.</div></div>
+    </div>
+  </div></div></div>
+
+  <!-- FINAL CTA -->
+  <div style="padding:2.5rem 5%;background:var(--bg)">
+    <div style="max-width:1280px;margin:0 auto;background:var(--bg2);border:1px solid var(--border2);border-radius:16px;padding:3rem 2rem;text-align:center;position:relative;overflow:hidden">
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(0,230,118,.07),transparent);pointer-events:none"></div>
+      <div style="position:relative;z-index:1">
+        <div class="sec-label fi" style="justify-content:center;margin-bottom:.85rem">Ready to Grow?</div>
+        <h2 style="font-family:var(--font-head);font-size:clamp(1.5rem,3vw,2.4rem);font-weight:800;color:var(--white);margin-bottom:.6rem;letter-spacing:-.03em" class="fi2">Your Competitors Are Getting Bookings.<br><span style="color:var(--green)">Are You?</span></h2>
+        <p style="color:var(--muted);font-size:.85rem;max-width:420px;margin:0 auto 1.6rem;line-height:1.68" class="fi3">Free audit — Samir SK will personally review your site and tell you exactly what to fix. No cost. No strings.</p>
+        <div class="ctab-btns fi">
+          <button class="btn-g" onclick="openAudit()"><i class="fas fa-search"></i>Get My Free Audit Now</button>
+          <a class="btn-wa" href="https://wa.me/919735125180?text=Hi+Samir!" target="_blank"><i class="fab fa-whatsapp"></i>WhatsApp Now</a>
+          <a class="btn-o" href="https://www.fiverr.com/s/AyALEjR" target="_blank"><span style="font-weight:900">f</span>Order on Fiverr</a>
+        </div>
+        <div style="margin-top:1.2rem;font-size:.72rem;color:var(--muted)" class="fi2">⚡ Only 3 project slots available this month</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /home -->
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<div id="page-about" class="page">
+  <div style="padding-top:6.5rem"></div>
+  <div class="wrap"><div class="sec" style="padding-top:1.5rem">
+    <div class="agrid">
+      <div class="fi">
+        <div class="acard">
+          <div class="aav">👨‍💻</div>
+          <div class="anm">Samir SK</div>
+          <div class="arl">Web Designer & WordPress Developer</div>
+          <div class="adom">🌐 <a href="https://samirsk.com" target="_blank">samirsk.com</a></div>
+          <div class="asts">
+            <div class="ast"><div class="astn">5+</div><div class="astl">Yrs Exp</div></div>
+            <div class="ast"><div class="astn">10+</div><div class="astl">Projects</div></div>
+            <div class="ast"><div class="astn">3</div><div class="astl">Countries</div></div>
+            <div class="ast"><div class="astn">5★</div><div class="astl">Rated</div></div>
+          </div>
+          <div class="a-socs">
+            <a class="a-soc" href="https://wa.me/919735125180" target="_blank"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+            <a class="a-soc" href="https://www.linkedin.com/in/samir-sk" target="_blank"><i class="fab fa-linkedin-in"></i>LinkedIn</a>
+            <a class="a-soc" href="https://www.fiverr.com/samirdm" target="_blank"><span style="font-weight:900">f</span>Fiverr</a>
+            <a class="a-soc" href="mailto:hello@samirsk.com"><i class="fas fa-envelope"></i>Email</a>
+          </div>
+        </div>
+      </div>
+      <div class="ac fi2">
+        <span class="stag" style="background:var(--green3);border-color:rgba(0,230,118,.2);color:var(--green)">About Samir SK</span>
+        <h2>I Build Websites That <em>Get You More Bookings</em></h2>
+        <p>Hi, I'm Samir SK — a Web Designer and WordPress Developer with 5+ years of experience. I specialise exclusively in building websites for <strong style="color:var(--white)">cleaning companies, local service businesses, and small businesses</strong> that need a website to actually bring in clients.</p>
+        <p style="background:rgba(0,230,118,.05);border:1px solid rgba(0,230,118,.15);border-radius:8px;padding:.9rem 1rem;font-style:italic;color:var(--text);">"I'm not a generic web designer. I only build websites for cleaning businesses — and I know exactly what makes them convert."</p>
+        <p>My approach is simple: understand your business, design for your customers, build something fast and SEO-ready, and make sure it converts. Find me at <strong style="color:var(--green)">samirsk.com</strong> or connect on LinkedIn.</p>
+        <div class="skg">
+          <div class="sk"><div class="skt"><span>Cleaning Business Sites</span><span>97%</span></div><div class="skb"><div class="skf" style="width:97%"></div></div></div>
+          <div class="sk"><div class="skt"><span>WordPress</span><span>95%</span></div><div class="skb"><div class="skf" style="width:95%"></div></div></div>
+          <div class="sk"><div class="skt"><span>Lead Generation</span><span>93%</span></div><div class="skb"><div class="skf" style="width:93%"></div></div></div>
+          <div class="sk"><div class="skt"><span>SEO & Speed</span><span>90%</span></div><div class="skb"><div class="skf" style="width:90%"></div></div></div>
+        </div>
+        <div class="wg">
+          <div class="why"><div class="wi"><i class="fas fa-bullseye"></i></div><div><div class="wt">100% Niche Focused</div><div class="wd">Cleaning businesses only — no generalists.</div></div></div>
+          <div class="why"><div class="wi"><i class="fas fa-chart-line"></i></div><div><div class="wt">Results-Driven</div><div class="wd">Every decision tied to more bookings.</div></div></div>
+          <div class="why"><div class="wi"><i class="fas fa-bolt"></i></div><div><div class="wt">Fast Delivery</div><div class="wd">7–14 days. Always on time.</div></div></div>
+          <div class="why"><div class="wi"><i class="fas fa-headset"></i></div><div><div class="wt">Always Reachable</div><div class="wd">Real replies, not templates.</div></div></div>
+        </div>
+        <div class="btn-row" style="margin-top:1.5rem">
+          <button class="btn-g" onclick="openAudit()"><i class="fas fa-search"></i>Get Free Audit</button>
+          <a class="btn-wa" href="https://wa.me/919735125180?text=Hi+Samir!+Let%27s+work+together" target="_blank"><i class="fab fa-whatsapp"></i>Let's Work Together</a>
+          <a class="btn-o" href="https://www.linkedin.com/in/samir-sk" target="_blank"><i class="fab fa-linkedin"></i>LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <div class="ctab fi"><div class="ctab-in"><h3>Ready to Work With Samir SK?</h3><p>Free consultation — tell me about your cleaning business and I'll show you exactly how to get more clients.</p><div class="ctab-btns"><button class="btn-g" onclick="openAudit()"><i class="fas fa-search"></i>Free Audit</button><a class="btn-wa" href="https://wa.me/919735125180" target="_blank"><i class="fab fa-whatsapp"></i>WhatsApp</a><a class="btn-o" href="https://www.fiverr.com/samirdm" target="_blank"><span style="font-weight:900">f</span>Fiverr Gigs</a></div></div></div>
+</div>
+
+<!-- ══════════════ SERVICES OVERVIEW ══════════════ -->
+<div id="page-services" class="page">
+  <div class="sub-hero"><div style="position:absolute;inset:0;background:var(--glow);pointer-events:none"></div>
+    <div class="sub-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')">Home</span><span class="sep">›</span><span class="cur">All Services</span></div>
+      <h1 class="shp">Samir SK — All <span>Services</span></h1>
+      <p class="shp-sub">5 specialist service areas. Pick yours or get a free audit and I'll tell you exactly what your site needs.</p>
+      <div class="shp-btns"><button class="btn-g" onclick="openAudit()"><i class="fas fa-search"></i>Free Audit First</button><a class="btn-wa" href="https://wa.me/919735125180" target="_blank"><i class="fab fa-whatsapp"></i>WhatsApp</a><a class="btn-o" href="https://www.fiverr.com/samirdm" target="_blank"><span style="font-weight:900">f</span>Fiverr</a></div>
+    </div>
+  </div>
+  <div class="wrap"><div class="sec" style="padding-top:1rem">
+    <div class="svgrid" style="grid-template-columns:1fr 1fr">
+      <div class="svc fi" onclick="showPage('s-clean')"><div class="svc-i"><i class="fas fa-broom"></i></div><div class="svc-t">🧼 Cleaning Website Solutions</div><div class="svc-d">Booking systems · Trust signals · Local SEO · My #1 specialty</div><span class="svc-arr">5 services →</span></div>
+      <div class="svc fi2" onclick="showPage('s-web')"><div class="svc-i"><i class="fas fa-desktop"></i></div><div class="svc-t">🌐 Website Design</div><div class="svc-d">Custom · Responsive · Landing pages · Redesign</div><span class="svc-arr">4 services →</span></div>
+      <div class="svc fi3" onclick="showPage('s-wp')"><div class="svc-i"><i class="fab fa-wordpress"></i></div><div class="svc-t">⚙️ WordPress Development</div><div class="svc-d">Full builds · Theme custom · Figma to WP · Bug fix</div><span class="svc-arr">6 services →</span></div>
+      <div class="svc fi" onclick="showPage('s-leads')"><div class="svc-i"><i class="fas fa-chart-line"></i></div><div class="svc-t">🚀 Lead Generation</div><div class="svc-d">Lead gen · Conversion design · Forms · SEO</div><span class="svc-arr">5 services →</span></div>
+      <div class="svc fi2" onclick="showPage('s-maint')"><div class="svc-i"><i class="fas fa-tools"></i></div><div class="svc-t">🔧 Maintenance & Support</div><div class="svc-d">Security · Backups · Updates · Hosting</div><span class="svc-arr">4 services →</span></div>
+      <div class="svc fi3" style="cursor:default;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.9rem;text-align:center">
+        <div style="font-size:.78rem;color:var(--muted)">Not sure? Tell me your goal.</div>
+        <button class="btn-g" onclick="openAudit()" style="font-size:.75rem;padding:.6rem 1.1rem"><i class="fas fa-search"></i>Free Audit</button>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- SERVICE SUBPAGES -->
+<div id="page-s-clean" class="page"><div class="sub-hero"><div style="position:absolute;inset:0;background:var(--glow);pointer-events:none"></div><div class="sub-inner"><div class="breadcrumb"><span onclick="showPage('home')">Home</span><span class="sep">›</span><span class="cur">Cleaning Websites</span></div><h1 class="shp">🧼 Cleaning Website Solutions<br><span>Built to Book More Jobs</span></h1><p class="shp-sub">Samir SK's #1 specialty. Every design decision is made to increase bookings — booking forms, service area pages, trust signals.</p><div class="shp-btns"><button class="btn-g" onclick="openAudit()"><i class="fas fa-search"></i>Free Cleaning Site Audit</button><a class="btn-wa" href="https://wa.me/919735125180?text=Hi+Samir!+I+need+a+cleaning+website" target="_blank"><i class="fab fa-whatsapp"></i>WhatsApp</a></div></div></div><div class="wrap"><div class="sec"><div class="ben-grid"><div class="ben fi"><div class="ben-ico"><i class="fas fa-home"></i></div><div class="ben-t">Cleaning Service Website</div><div class="ben-d">A professional, booking-focused website built specifically for cleaning companies.</div><div class="ben-arr" onclick="openAudit()">Get started →</div></div><div class="ben fi2"><div class="ben-ico"><i class="fas fa-calendar-check"></i></div><div class="ben-t">Online Booking System</div><div class="ben-d">Customers book or request quotes 24/7 — even while you're out on a job.</div><div class="ben-arr" onclick="openAudit()">Get started →</div></div><div class="ben fi3"><div class="ben-ico"><i class="fas fa-star"></i></div><div class="ben-t">Trust Signals & Reviews</div><div class="ben-d">Star ratings, Google reviews, guarantees — visitors trust you before they call.</div><div class="ben-arr" onclick="openAudit()">Get started →</div></div><div class="ben fi"><div class="ben-ico"><i class="fas fa-map-marker-alt"></i></div><div class="ben-t">Service Area Targeting</div><div class="ben-d">Dedicated pages for each area — locals find you on Google and Maps.</div><div class="ben-arr" onclick="openAudit()">Get started →</div></div><div class="ben fi2"><div class="ben-ico"><i class="fas fa-chart-bar"></i></div><div class="ben-t">Lead-Optimised Layout</div><div class="ben-d">Every section designed to push visitors to call, book, or get a quote.</div><div class="ben-arr" onclick="openAudit()">Get started →</div></div></div></div></div><div class="ctab fi"><div class="ctab-in"><h3>Ready to Get More Cleaning Bookings?</h3><p>Free consultation first. Samir SK will build you a site that books jobs 24/7.</p><div class="ctab-btns"><button class="btn-g" onclick="openAudit()"><i class="fas fa-broom"></i>Free Cleaning Site Audit</button><a class="btn-wa" href="https://wa.me/919735125180?text=Hi+Samir!+I+need+a+cleaning+website" target="_blank"><i class="fab fa-whatsapp"></i>WhatsApp</a><a class="btn-o" href="https://www.fiverr.com/s/AyALEjR" target="_blank"><span style="font-weight:900">f</span>Order on Fiverr</a></div></div></div></div>
+
+<div id="page-s-web" class="page"><div class="sub-hero"><div style="position:absolute;inset:0;background:var(--glow);pointer-events:none"></div><div class="sub-inner"><div class="breadcrumb"><span onclick="showPage('home')">Home</span><span class="sep">›</span><span class="cur">Website Design</span></div><h1 class="shp">🌐 Website Design That <span>Wins Clients</span></h1><p class="shp-sub">Every site Samir SK designs is built with one goal — make visitors take action. Call, book, or buy.</p><div class="shp-btns"><button class="btn-g" onclick="openAudit()"><i class="fas fa-search"></i>Free Audit First</button><button class="btn-o" onclick="showPage('contact')">Get a Quote →</button></div></div></div><div class="wrap"><div class="sec"><div class="ben-grid"><div class="ben fi"><div class="ben-ico"><i class="fas fa-magic"></i></div><div class="ben-t">Custom Website Design</div><div class="ben-d">Unique, brand-tailored design from scratch. No templates, no cookie-cutters.</div><div class="ben-arr" onclick="openAudit()">Get started →</div></div><div class="ben fi2"><div class="ben-ico"><i class="fas fa-mobile-alt"></i></div><div class="ben-t">Responsive Mobile Design</div><div class="ben-d">Looks perfect on every screen. Google rewards mobile-first sites with higher rankings.</div><div class="ben-arr" onclick="openAudit()">Get started →</div></div><div class="ben fi3"><div class="ben-ico"><i class="fas fa-bullseye"></i></div><div class="ben-t">Landing Page Design</div><div class="ben-d">Single-purpose pages that convert ad traffic into enquiries and sales.</div><div class="ben-arr" onclick="openAudit()">Get started →</div></div><div class="ben fi"><div class="ben-ico"><i class="fas fa-sync-alt"></i></div><div class="ben-t">Website Redesign</div><div class="ben-d">Modernise your outdated site — faster, cleaner, more conversions.</div><div class="ben-arr" onclick="openAudit()">Get started →</div></div></div></div></div><div class="ctab fi"><div class="ctab-in"><h3>Not Sure What Your Site Needs?</h3><p>Get a free audit — Samir SK will review your current site and tell you exactly what to fix.</p><div class="ctab-btns"><button class="btn-g" onclick="openAudit()"><i class="fas fa-search"></i>Get Free Audit</button><button class="btn-o" onclick="showPage('contact')">Get a Quote →</button></div></div></div></div>
+
+<div id="page-s-wp" class="page"><div class="sub-hero"><div style="position:absolute;inset:0;background:var(--glow);pointer-events:none"></div><div class="sub-inner"><div class="breadcrumb"><span onclick="showPage('home')">Home</span><span class="sep">›</span><span class="cur">WordPress Dev</span></div><h1 class="shp">⚙️ WordPress Development <span>Done Right</span></h1><p class="shp-sub">Full WordPress builds, custom themes, speed fixes, Figma conversions, and bug repairs. Fast and reliable.</p><div class="shp-btns"><button class="btn-g" onclick="openAudit()"><i class="fas fa-search"></i>Free WordPress Audit</button><a class="btn-o" href="https://www.fiverr.com/samirdm" target="_blank"><span style="font-weight:900">f</span>Order on Fiverr →</a></div></div></div><div class="wrap"><div class="sec"><div class="ben-grid"><div class="ben fi"><div class="ben-ico"><i class="fab fa-wordpress"></i></div><div class="ben-t">Full WordPress Website</div><div class="ben-d">Complete build from scratch — theme, pages, plugins, content, and launch-ready.</div><div class="ben-arr" onclick="openAudit()">Get started →</div></div><div class="ben fi2"><div class="ben-ico"><i class="fas fa-sliders-h"></i></div><div class="ben-t">Theme Customisation</div><div class="ben-d">Customise your existing theme to match your exact brand without rebuilding.</div><div class="ben-arr" onclick="openAudit()">Get started →</div></div><div class="ben fi3"><div class="ben-ico"><i class="fas fa-file-code"></i></div><div class="ben-t">Figma to WordPress</div><div class="ben-d">Have a Figma design? Samir SK will build it pixel-perfect into WordPress.</div><div class="ben-arr" onclick="openAudit()">Get started →</div></div><div class="ben fi"><div class="ben-ico"><i class="fas fa-tachometer-alt"></i></div><div class="ben-t">Speed Optimisation</div><div class="ben-d">Sub-3 second load times. PageSpeed 90+. Better rankings, fewer bounces.</div><div class="ben-arr" onclick="openAudit()">Get started →</div></div><div class="ben fi2"><div class="ben-ico"><i class="fas fa-bug"></i></div><div class="ben-t">Bug Fix & Repair</div><div class="ben-d">Broken layout, white screen, plugin conflicts — diagnosed and fixed fast.</div><div class="ben-arr" onclick="openAudit()">Get started →</div></div><div class="ben fi3"><div class="ben-ico"><i class="fas fa-shopping-cart"></i></div><div class="ben-t">WooCommerce Setup</div><div class="ben-d">Full WooCommerce store — products, payments, shipping, and design.</div><div class="ben-arr" onclick="openAudit()">Get started →</div></div></div></div></div><div class="ctab fi"><div class="ctab-in"><h3>WordPress Problem? Let's Fix It.</h3><p>Tell Samir SK your issue — he'll reply with a fix and price within 24 hours.</p><div class="ctab-btns"><button class="btn-g" onclick="showPage('contact')"><i class="fas fa-wrench"></i>Get WordPress Help</button><a class="btn-o" href="https://www.fiverr.com/samirdm" target="_blank"><span style="font-weight:900">f</span>Order on Fiverr</a></div></div></div></div>
+
+<div id="page-s-leads" class="page"><div class="sub-hero"><div style="position:absolute;inset:0;background:var(--glow);pointer-events:none"></div><div class="sub-inner"><div class="breadcrumb"><span onclick="showPage('home')">Home</span><span class="sep">›</span><span class="cur">Lead Generation</span></div><h1 class="shp">🚀 Lead Generation — <span>More Bookings. More Revenue.</span></h1><p class="shp-sub">Websites engineered to generate leads, convert visitors, and grow your cleaning business revenue — not just look good.</p><div class="shp-btns"><button class="btn-g" onclick="openAudit()"><i class="fas fa-search"></i>Free Lead Audit</button><button class="btn-o" onclick="showPage('contact')">Get a Quote →</button></div></div></div><div class="wrap"><div class="sec"><div class="ben-grid"><div class="ben fi"><div class="ben-ico"><i class="fas fa-funnel-dollar"></i></div><div class="ben-t">Lead Generation Website</div><div class="ben-d">Built to capture enquiries, calls, and bookings — every section has a purpose.</div><div class="ben-arr" onclick="openAudit()">Get started →</div></div><div class="ben fi2"><div class="ben-ico"><i class="fas fa-mouse-pointer"></i></div><div class="ben-t">Conversion-Focused Design</div><div class="ben-d">Strategic layout and CTAs that push visitors to take action right now.</div><div class="ben-arr" onclick="openAudit()">Get started →</div></div><div class="ben fi3"><div class="ben-ico"><i class="fas fa-clipboard-list"></i></div><div class="ben-t">Smart Quote Forms</div><div class="ben-d">Forms that qualify leads and send instant notifications to your inbox.</div><div class="ben-arr" onclick="openAudit()">Get started →</div></div><div class="ben fi"><div class="ben-ico"><i class="fas fa-search"></i></div><div class="ben-t">Local SEO Setup</div><div class="ben-d">Site-wide SEO foundations — meta tags, sitemap, Search Console, all done right.</div><div class="ben-arr" onclick="openAudit()">Get started →</div></div><div class="ben fi2"><div class="ben-ico"><i class="fas fa-map-marker-alt"></i></div><div class="ben-t">Service Area Pages</div><div class="ben-d">Dedicated pages for each location — locals find you on Google and Maps.</div><div class="ben-arr" onclick="openAudit()">Get started →</div></div></div></div></div><div class="ctab fi"><div class="ctab-in"><h3>Is Your Website Generating Leads?</h3><p>Samir SK will audit your site and show you where you're losing clients — free.</p><div class="ctab-btns"><button class="btn-g" onclick="openAudit()"><i class="fas fa-search"></i>Get Free Lead Audit</button></div></div></div></div>
+
+<div id="page-s-maint" class="page"><div class="sub-hero"><div style="position:absolute;inset:0;background:var(--glow);pointer-events:none"></div><div class="sub-inner"><div class="breadcrumb"><span onclick="showPage('home')">Home</span><span class="sep">›</span><span class="cur">Maintenance</span></div><h1 class="shp">🔧 Maintenance & Support — <span>Your Site, Always Working</span></h1><p class="shp-sub">An unmanaged WordPress site gets slow, breaks, and gets hacked. Samir SK's monthly plans keep everything running perfectly.</p><div class="shp-btns"><button class="btn-g" onclick="showPage('contact')"><i class="fas fa-tools"></i>Get Monthly Plan</button><a class="btn-o" href="https://www.fiverr.com/samirdm" target="_blank"><span style="font-weight:900">f</span>View on Fiverr →</a></div></div></div><div class="wrap"><div class="sec"><div class="ben-grid" style="grid-template-columns:1fr 1fr"><div class="ben fi"><div class="ben-ico"><i class="fas fa-wrench"></i></div><div class="ben-t">Website Maintenance</div><div class="ben-d">Monthly plans — updates, content changes, ongoing performance improvements.</div><div class="ben-arr" onclick="showPage('contact')">Get started →</div></div><div class="ben fi2"><div class="ben-ico"><i class="fas fa-shield-alt"></i></div><div class="ben-t">Security Setup</div><div class="ben-d">SSL, firewall, login protection, malware scanning. Your site locked down tight.</div><div class="ben-arr" onclick="showPage('contact')">Get started →</div></div><div class="ben fi3"><div class="ben-ico"><i class="fas fa-database"></i></div><div class="ben-t">Backup & Updates</div><div class="ben-d">Daily backups and plugin updates. Nothing lost, nothing broken. Ever.</div><div class="ben-arr" onclick="showPage('contact')">Get started →</div></div><div class="ben fi"><div class="ben-ico"><i class="fas fa-server"></i></div><div class="ben-t">Hosting & Domain Setup</div><div class="ben-d">Full hosting setup from scratch — configured correctly and launch-ready.</div><div class="ben-arr" onclick="showPage('contact')">Get started →</div></div></div></div></div><div class="ctab fi"><div class="ctab-in"><h3>Keep Your Website Healthy Every Month</h3><p>Monthly plans available. No long-term contract. Cancel anytime.</p><div class="ctab-btns"><button class="btn-g" onclick="showPage('contact')"><i class="fas fa-calendar-alt"></i>Get Monthly Plan</button><a class="btn-wa" href="https://wa.me/919735125180?text=Hi+Samir!+I+need+a+maintenance+plan" target="_blank"><i class="fab fa-whatsapp"></i>WhatsApp</a></div></div></div></div>
+
+<!-- ══════════════ PORTFOLIO ══════════════ -->
+<div id="page-portfolio" class="page">
+  <div style="padding-top:6.5rem"></div>
+  <div class="wrap"><div class="sec" style="padding-top:1.25rem">
+    <div class="center fi"><span class="stag" style="display:inline-flex;background:var(--green3);border-color:rgba(0,230,118,.2);color:var(--green);justify-content:center;margin-bottom:.85rem">Portfolio</span><h2 class="sec-title">Samir SK's <em>Work</em></h2><p class="sec-sub">Real projects. Real results. Every site delivered on time and on spec.</p></div>
+    <div class="pf-filt fi">
+      <button class="pfb on" onclick="pfilt(this,'all')">All</button>
+      <button class="pfb" onclick="pfilt(this,'cl')">🧼 Cleaning</button>
+      <button class="pfb" onclick="pfilt(this,'wp')">WordPress</button>
+      <button class="pfb" onclick="pfilt(this,'ec')">E-Commerce</button>
+      <button class="pfb" onclick="pfilt(this,'lp')">Landing Pages</button>
+    </div>
+    <div class="pgrid2" id="pfg">
+      <div class="pfc fi" data-c="cl"><div class="pft"><span>🧼</span><div class="pov"><a href="#"><i class="fas fa-eye"></i></a><a href="#"><i class="fas fa-external-link-alt"></i></a></div></div><div class="pbd"><div class="pcat">Cleaning Business</div><div class="ptit">SparkClean Booking Website</div><div class="ptags"><span class="ptg">WordPress</span><span class="ptg">Booking System</span><span class="ptg">Local SEO</span></div></div></div>
+      <div class="pfc fi2" data-c="wp"><div class="pft"><span>🏢</span><div class="pov"><a href="#"><i class="fas fa-eye"></i></a><a href="#"><i class="fas fa-external-link-alt"></i></a></div></div><div class="pbd"><div class="pcat">WordPress</div><div class="ptit">Corporate Business Website</div><div class="ptags"><span class="ptg">WordPress</span><span class="ptg">Elementor</span><span class="ptg">SEO</span></div></div></div>
+      <div class="pfc fi3" data-c="ec"><div class="pft"><span>🛍️</span><div class="pov"><a href="#"><i class="fas fa-eye"></i></a><a href="#"><i class="fas fa-external-link-alt"></i></a></div></div><div class="pbd"><div class="pcat">E-Commerce</div><div class="ptit">Fashion WooCommerce Store</div><div class="ptags"><span class="ptg">WooCommerce</span><span class="ptg">Stripe</span><span class="ptg">Custom Theme</span></div></div></div>
+      <div class="pfc fi" data-c="lp"><div class="pft"><span>🚀</span><div class="pov"><a href="#"><i class="fas fa-eye"></i></a><a href="#"><i class="fas fa-external-link-alt"></i></a></div></div><div class="pbd"><div class="pcat">Landing Page</div><div class="ptit">Service Business Launch Page</div><div class="ptags"><span class="ptg">HTML/CSS</span><span class="ptg">JS</span><span class="ptg">CRO</span></div></div></div>
+      <div class="pfc fi2" data-c="cl"><div class="pft"><span>🧹</span><div class="pov"><a href="#"><i class="fas fa-eye"></i></a><a href="#"><i class="fas fa-external-link-alt"></i></a></div></div><div class="pbd"><div class="pcat">Cleaning Business</div><div class="ptit">ProShine Cleaning Co. Site</div><div class="ptags"><span class="ptg">WordPress</span><span class="ptg">Quote Form</span><span class="ptg">Trust Signals</span></div></div></div>
+      <div class="pfc fi3" data-c="wp"><div class="pft"><span>🎨</span><div class="pov"><a href="#"><i class="fas fa-eye"></i></a><a href="#"><i class="fas fa-external-link-alt"></i></a></div></div><div class="pbd"><div class="pcat">WordPress</div><div class="ptit">Service Business Website</div><div class="ptags"><span class="ptg">Elementor</span><span class="ptg">Divi</span><span class="ptg">SEO</span></div></div></div>
+    </div>
+    <div style="text-align:center;margin-top:2rem" class="fi">
+      <button class="btn-g" onclick="openAudit()"><i class="fas fa-search"></i>Want Results Like This? Get a Free Audit</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- ══════════════ BLOG ══════════════ -->
+<div id="page-blog" class="page">
+  <div style="padding-top:6.5rem"></div>
+  <div class="wrap"><div class="sec" style="padding-top:1.25rem">
+    <div class="center fi"><span class="stag" style="display:inline-flex;background:var(--green3);border-color:rgba(0,230,118,.2);color:var(--green);justify-content:center;margin-bottom:.85rem">Blog · samirsk.com</span><h2 class="sec-title">Free Tips to <em>Grow Your Cleaning Business Online</em></h2><p class="sec-sub">Actionable guides on cleaning business websites, lead generation, WordPress, and SEO.</p></div>
+    <div class="bgrd">
+      <div class="bc fi"><div class="bth">🧼<div class="bcat">Cleaning Biz</div></div><div class="bbd"><div class="bm"><span>Mar 20, 2026</span><span>·</span><span>6 min</span></div><div class="btit">5 Website Changes That Get Cleaning Companies More Bookings</div><div class="bsnp">Real, actionable changes you can make today to start booking more jobs online.</div><a class="bmore" href="#">Read <i class="fas fa-arrow-right"></i></a></div></div>
+      <div class="bc fi2"><div class="bth">🔍<div class="bcat">SEO</div></div><div class="bbd"><div class="bm"><span>Mar 15, 2026</span><span>·</span><span>8 min</span></div><div class="btit">How to Rank Your Cleaning Business on Google's First Page</div><div class="bsnp">The complete local SEO guide for cleaning businesses — from Google Business Profile to on-page SEO.</div><a class="bmore" href="#">Read <i class="fas fa-arrow-right"></i></a></div></div>
+      <div class="bc fi3"><div class="bth">⚡<div class="bcat">Speed</div></div><div class="bbd"><div class="bm"><span>Mar 8, 2026</span><span>·</span><span>7 min</span></div><div class="btit">How to Score 90+ on Google PageSpeed for WordPress</div><div class="bsnp">Step-by-step guide to ace Core Web Vitals and load your site in under 3 seconds.</div><a class="bmore" href="#">Read <i class="fas fa-arrow-right"></i></a></div></div>
+      <div class="bc fi"><div class="bth">💰<div class="bcat">Pricing</div></div><div class="bbd"><div class="bm"><span>Feb 28, 2026</span><span>·</span><span>5 min</span></div><div class="btit">How Much Does a Cleaning Business Website Cost in 2026?</div><div class="bsnp">A transparent breakdown of what you should expect to pay for a quality cleaning website.</div><a class="bmore" href="#">Read <i class="fas fa-arrow-right"></i></a></div></div>
+      <div class="bc fi2"><div class="bth">🛠️<div class="bcat">WordPress</div></div><div class="bbd"><div class="bm"><span>Feb 15, 2026</span><span>·</span><span>5 min</span></div><div class="btit">10 Must-Have WordPress Plugins for Cleaning Business Websites</div><div class="bsnp">The plugins every cleaning business site needs for speed, security, and bookings.</div><a class="bmore" href="#">Read <i class="fas fa-arrow-right"></i></a></div></div>
+      <div class="bc fi3"><div class="bth">🔒<div class="bcat">Security</div></div><div class="bbd"><div class="bm"><span>Jan 20, 2026</span><span>·</span><span>6 min</span></div><div class="btit">How to Protect Your WordPress Site from Hackers</div><div class="bsnp">Essential security steps every WordPress website owner needs to take right now.</div><a class="bmore" href="#">Read <i class="fas fa-arrow-right"></i></a></div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ══════════════ HIRE ME ══════════════ -->
+<div id="page-hire" class="page">
+  <div class="sub-hero"><div style="position:absolute;inset:0;background:var(--glow);pointer-events:none"></div>
+    <div class="sub-inner" style="text-align:center;max-width:620px;margin:0 auto">
+      <span class="stag" style="display:inline-flex;background:var(--green3);border-color:rgba(0,230,118,.2);color:var(--green);justify-content:center;margin-bottom:.85rem">Hire Samir SK</span>
+      <h1 class="shp" style="text-align:center">Ready to Get <span>More Bookings?</span></h1>
+      <p class="shp-sub" style="text-align:center;margin:0 auto 1.4rem">Work with a specialist who understands cleaning businesses and focuses on results — not just design.</p>
+      <div class="bchips" style="justify-content:center">
+        <span class="bchip bc-g"><i class="fas fa-star" style="font-size:.58rem"></i>5.0 Rated</span>
+        <span class="bchip bc-b"><i class="fas fa-bolt" style="font-size:.58rem"></i>7-Day Delivery</span>
+        <span class="bchip bc-b"><i class="fas fa-redo" style="font-size:.58rem"></i>Unlimited Revisions</span>
+        <span class="bchip bc-a"><i class="fas fa-tag" style="font-size:.58rem"></i>Intro Pricing on Fiverr</span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" style="padding-bottom:5rem">
+    <!-- WHO THIS IS FOR -->
+    <div style="margin:3rem 0;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2rem" class="fi">
+      <h3 style="font-family:var(--font-head);font-size:1.1rem;color:var(--white);margin-bottom:1.2rem;text-align:center">Who This Is For</h3>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;text-align:center">
+        <div><div style="font-size:2rem;margin-bottom:.6rem">🧹</div><div style="font-weight:700;color:var(--white);font-family:var(--font-head);font-size:.88rem;margin-bottom:.3rem">Cleaning Business Owners</div><div style="font-size:.75rem;color:var(--muted)">Ready to get more bookings from your website</div></div>
+        <div><div style="font-size:2rem;margin-bottom:.6rem">📉</div><div style="font-weight:700;color:var(--white);font-family:var(--font-head);font-size:.88rem;margin-bottom:.3rem">Struggling to Get Leads</div><div style="font-size:.75rem;color:var(--muted)">Your current site looks fine but doesn't convert</div></div>
+        <div><div style="font-size:2rem;margin-bottom:.6rem">🚀</div><div style="font-weight:700;color:var(--white);font-family:var(--font-head);font-size:.88rem;margin-bottom:.3rem">Ready to Scale</div><div style="font-size:.75rem;color:var(--muted)">Want a professional system that works 24/7</div></div>
+      </div>
+    </div>
+    <!-- HIRE OPTIONS -->
+    <div class="plgrid">
+      <div class="plt fi">
+        <div class="plic ifiv">f</div>
+        <div class="pln">Hire on Fiverr</div>
+        <div class="pld">Most secure. Payment held until you approve. New seller intro pricing now.</div>
+        <div class="plp">
+          <div class="plpk"><i class="fas fa-check-circle"></i>Secure escrow payment</div>
+          <div class="plpk"><i class="fas fa-check-circle"></i>Money-back guarantee</div>
+          <div class="plpk"><i class="fas fa-check-circle"></i>Intro pricing (new seller)</div>
+          <div class="plpk"><i class="fas fa-check-circle"></i>100% Buyer protection</div>
+        </div>
+        <a href="https://www.fiverr.com/samirdm" target="_blank" class="plbtn bfiv"><span style="font-weight:900">f</span>View Fiverr Profile →</a>
+        <a href="https://www.fiverr.com/s/AyALEjR" target="_blank" class="plbtn" style="background:rgba(26,195,128,.1);color:#4ade80;border:1px solid rgba(26,195,128,.2);margin-top:.4rem;display:flex;align-items:center;justify-content:center;border-radius:7px;padding:.65rem;font-size:.78rem;font-weight:700">Order This Specific Gig →</a>
+      </div>
+      <div class="plt fi2">
+        <div class="plic idir"><i class="fab fa-whatsapp" style="font-size:1.1rem;color:#25D366"></i></div>
+        <div class="pln">WhatsApp Direct</div>
+        <div class="pld">Fastest reply. Best rates — no platform fee. Chat directly with Samir SK.</div>
+        <div class="plp">
+          <div class="plpk"><i class="fas fa-check-circle"></i>Reply within 2 hours</div>
+          <div class="plpk"><i class="fas fa-check-circle"></i>Best price (no fees)</div>
+          <div class="plpk"><i class="fas fa-check-circle"></i>bKash / PayPal / Wise</div>
+          <div class="plpk"><i class="fas fa-check-circle"></i>Direct communication</div>
+        </div>
+        <a href="https://wa.me/919735125180?text=Hi+Samir!+I+want+to+hire+you+for+my+cleaning+website" target="_blank" class="plbtn bdir"><i class="fab fa-whatsapp"></i>Message on WhatsApp →</a>
+      </div>
+      <div class="plt fi3">
+        <div class="plic ilin"><i class="fab fa-linkedin" style="font-size:1.05rem"></i></div>
+        <div class="pln">LinkedIn</div>
+        <div class="pld">Full work history, credentials, and client recommendations on LinkedIn.</div>
+        <div class="plp">
+          <div class="plpk"><i class="fas fa-check-circle"></i>Verified profile</div>
+          <div class="plpk"><i class="fas fa-check-circle"></i>Full work history</div>
+          <div class="plpk"><i class="fas fa-check-circle"></i>Client recommendations</div>
+          <div class="plpk"><i class="fas fa-check-circle"></i>Professional network</div>
+        </div>
+        <a href="https://www.linkedin.com/in/samir-sk" target="_blank" class="plbtn blin"><i class="fab fa-linkedin"></i>View LinkedIn →</a>
+      </div>
+    </div>
+    <!-- URGENCY -->
+    <div style="text-align:center;margin:2.5rem 0;padding:1.8rem;background:rgba(0,230,118,.05);border:1px solid rgba(0,230,118,.18);border-radius:12px" class="fi">
+      <div style="font-size:1.3rem;margin-bottom:.4rem">⚡</div>
+      <div style="font-family:var(--font-head);font-weight:700;font-size:1rem;color:var(--white);margin-bottom:.4rem">Only 3 Project Spots Available This Month</div>
+      <div style="color:var(--muted);font-size:.82rem;margin-bottom:1.2rem">I only take on a limited number of projects to ensure every client gets full attention.</div>
+      <div class="ctab-btns">
+        <button class="btn-g" onclick="openAudit()"><i class="fas fa-search"></i>Get Free Audit First</button>
+        <a class="btn-wa" href="https://wa.me/919735125180?text=Hi+Samir!+I+want+to+hire+you" target="_blank"><i class="fab fa-whatsapp"></i>WhatsApp Samir</a>
+        <a class="btn-o" href="https://www.fiverr.com/s/AyALEjR" target="_blank"><span style="font-weight:900">f</span>Order on Fiverr</a>
+      </div>
+    </div>
+    <!-- FAQ -->
+    <div class="center fi" style="margin-bottom:1.5rem"><h2 class="sec-title" style="font-size:1.6rem">Before You <em>Hire Samir SK</em></h2></div>
+    <div class="fwrap">
+      <div class="faq fi" onclick="tFaq(this)"><div class="ftop"><span class="fq">How do I start working with Samir SK?</span><i class="fas fa-plus fico"></i></div><div class="fans">Order on Fiverr, message on WhatsApp, or email hello@samirsk.com. Share your brief and Samir SK will reply within 24 hours with a proposal, timeline, and price.</div></div>
+      <div class="faq fi" onclick="tFaq(this)"><div class="ftop"><span class="fq">Samir is a new Fiverr seller — is that a problem?</span><i class="fas fa-plus fico"></i></div><div class="fans">Not at all. New seller = introductory pricing and even more personal attention on every order. The work quality and results are the same — just a better price for you.</div></div>
+      <div class="faq fi" onclick="tFaq(this)"><div class="ftop"><span class="fq">What if I'm not happy with the result?</span><i class="fas fa-plus fico"></i></div><div class="fans">Unlimited revisions until you're 100% satisfied. Samir SK doesn't close a project until you love the result. Fiverr orders also come with buyer protection.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<div id="page-contact" class="page">
+  <div style="padding-top:6.5rem"></div>
+  <div class="wrap"><div class="sec" style="padding-top:1.25rem">
+    <div class="center fi"><span class="stag" style="display:inline-flex;background:var(--green3);border-color:rgba(0,230,118,.2);color:var(--green);justify-content:center;margin-bottom:.85rem">Contact Samir SK</span><h2 class="sec-title">Let's Talk About <em>Your Project</em></h2><p class="sec-sub">Fill in the form and Samir SK will reply within 24 hours with a clear plan and price. No commitment needed.</p></div>
+    <div class="cgrid">
+      <div class="fi">
+        <div class="avbox">
+          <div class="avt">🟢 Samir SK is Available for New Projects</div>
+          <div class="avd">Slots are limited — book your free consultation now.</div>
+        </div>
+        <div class="cinfo">
+          <a class="cir" href="https://samirsk.com" target="_blank"><div class="cico"><i class="fas fa-globe"></i></div><div><div class="clbl">Website</div><div class="cval">samirsk.com</div></div></a>
+          <a class="cir" href="mailto:hello@samirsk.com"><div class="cico"><i class="fas fa-envelope"></i></div><div><div class="clbl">Email</div><div class="cval">hello@samirsk.com</div></div></a>
+          <a class="cir" href="https://wa.me/919735125180?text=Hi+Samir!" target="_blank"><div class="cico" style="background:rgba(37,211,102,.08);color:#25D366;border-color:rgba(37,211,102,.2)"><i class="fab fa-whatsapp"></i></div><div><div class="clbl">WhatsApp</div><div class="cval">+91 97351 25180 · Fast reply</div></div></a>
+          <a class="cir" href="https://www.fiverr.com/samirdm" target="_blank"><div class="cico" style="background:rgba(26,195,128,.08);color:#1AC380;border-color:rgba(26,195,128,.2)"><span style="font-weight:900;font-size:.9rem">f</span></div><div><div class="clbl">Fiverr</div><div class="cval">fiverr.com/samirdm</div></div></a>
+          <a class="cir" href="https://www.linkedin.com/in/samir-sk" target="_blank"><div class="cico" style="background:rgba(10,102,194,.08);color:#0a66c2;border-color:rgba(10,102,194,.2)"><i class="fab fa-linkedin-in"></i></div><div><div class="clbl">LinkedIn</div><div class="cval">linkedin.com/in/samir-sk</div></div></a>
+          <div class="cir" style="cursor:default"><div class="cico"><i class="fas fa-clock"></i></div><div><div class="clbl">Response Time</div><div class="cval">Within 24 hours</div></div></div>
+        </div>
+      </div>
+      <div class="cform fi2">
+        <h3>📋 Send Samir SK a Project Brief</h3>
+        <div class="frow"><div class="fg"><label>Your Name</label><input type="text" placeholder="John Doe"></div><div class="fg"><label>Email</label><input type="email" placeholder="john@business.com"></div></div>
+        <div class="fg"><label>Phone / WhatsApp (optional)</label><input type="tel" placeholder="+1 xxx xxx xxxx"></div>
+        <div class="fg"><label>Service Needed</label>
+          <select>
+            <option value="">What do you need?</option>
+            <optgroup label="Cleaning Business">
+              <option>Cleaning Business Website</option>
+              <option>Online Booking System</option>
+              <option>Service Area Pages</option>
+            </optgroup>
+            <optgroup label="Website Design">
+              <option>Custom Website Design</option>
+              <option>Landing Page</option>
+              <option>Website Redesign</option>
+            </optgroup>
+            <optgroup label="WordPress">
+              <option>Full WordPress Website</option>
+              <option>Theme Customisation</option>
+              <option>Figma to WordPress</option>
+              <option>Speed Optimisation</option>
+              <option>Bug Fix</option>
+            </optgroup>
+            <optgroup label="Other">
+              <option>SEO Setup</option>
+              <option>Lead Generation</option>
+              <option>Maintenance Plan</option>
+              <option>Not sure — need advice</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="frow">
+          <div class="fg"><label>Budget</label><select><option value="">Select budget...</option><option>Under $200</option><option>$200–$500</option><option>$500–$1,000</option><option>$1,000+</option></select></div>
+          <div class="fg"><label>Timeline</label><select><option value="">How soon?</option><option>ASAP (1–3 days)</option><option>Within 1 Week</option><option>2–4 Weeks</option><option>Flexible</option></select></div>
+        </div>
+        <div class="fg"><label>About Your Business & Goal</label><textarea placeholder="What does your business do? Where are you based? What's not working? What would success look like?"></textarea></div>
+        <button class="fsub" onclick="sendForm(this)"><i class="fas fa-paper-plane"></i>Send to Samir SK — Reply in 24 Hours</button>
+        <div class="fhint">⚡ Fast reply · Confidential · No obligation · samirsk.com</div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="fg2">
+    <div>
+      <div class="fl2" onclick="showPage('home')"><div class="flm">S</div><div>Samir <span>SK</span></div></div>
+      <div class="fd">Web Designer & WordPress Developer. Building websites that get cleaning businesses more bookings — UK · USA · Australia.</div>
+      <div class="fdom">🌐 <a href="https://samirsk.com" target="_blank">samirsk.com</a> · <a href="mailto:hello@samirsk.com">hello@samirsk.com</a></div>
+      <div class="f-socs">
+        <a class="fsoc" href="https://wa.me/919735125180" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a class="fsoc" href="https://www.linkedin.com/in/samir-sk" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a class="fsoc" href="https://www.fiverr.com/samirdm" target="_blank"><span style="font-weight:900;font-size:.72rem">f</span></a>
+        <a class="fsoc" href="mailto:hello@samirsk.com"><i class="fas fa-envelope"></i></a>
+      </div>
+      <div class="footer-live"><span></span>Samir SK is open for new projects</div>
+    </div>
+    <div class="fcl"><h4>Services</h4><ul>
+      <li><a onclick="showPage('s-clean')">Cleaning Website Solutions</a></li>
+      <li><a onclick="showPage('s-web')">Website Design</a></li>
+      <li><a onclick="showPage('s-wp')">WordPress Dev</a></li>
+      <li><a onclick="showPage('s-leads')">Lead Generation</a></li>
+      <li><a onclick="showPage('s-maint')">Maintenance</a></li>
+    </ul></div>
+    <div class="fcl"><h4>Pages</h4><ul>
+      <li><a onclick="showPage('home')">Home</a></li>
+      <li><a onclick="showPage('about')">About Samir SK</a></li>
+      <li><a onclick="showPage('portfolio')">Portfolio</a></li>
+      <li><a onclick="showPage('blog')">Blog</a></li>
+      <li><a onclick="showPage('hire')">Hire Me</a></li>
+      <li><a onclick="showPage('contact')">Contact</a></li>
+    </ul></div>
+    <div class="fcl"><h4>Connect</h4><ul>
+      <li><a href="https://wa.me/919735125180" target="_blank"><i class="fab fa-whatsapp" style="width:12px;color:#25D366"></i> WhatsApp</a></li>
+      <li><a href="https://www.linkedin.com/in/samir-sk" target="_blank"><i class="fab fa-linkedin-in" style="width:12px"></i> LinkedIn</a></li>
+      <li><a href="https://www.fiverr.com/samirdm" target="_blank"><span style="font-weight:900;width:12px;display:inline-block">f</span> Fiverr Profile</a></li>
+      <li><a href="https://www.fiverr.com/s/AyALEjR" target="_blank"><span style="font-weight:900;width:12px;display:inline-block">f</span> Order Gig</a></li>
+      <li><a href="mailto:hello@samirsk.com"><i class="fas fa-envelope" style="width:12px"></i> hello@samirsk.com</a></li>
+    </ul>
+    <div style="margin-top:.85rem;background:rgba(0,230,118,.05);border:1px solid rgba(0,230,118,.17);border-radius:4px;padding:.5rem .75rem;font-size:.65rem;color:var(--green);display:flex;align-items:center;gap:.38rem"><span style="width:5px;height:5px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;flex-shrink:0"></span>Open for new projects · samirsk.com</div>
+    </div>
+  </div>
+  <div class="fbot">
+    <span>© 2026 Samir SK · samirsk.com · Web Designer & WordPress Developer for Cleaning Businesses</span>
+    <span><a href="#">Privacy</a> · <a href="#">Terms</a></span>
+  </div>
+</footer>
+
+<script>
+// PAGE NAV
+function showPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg=document.getElementById('page-'+n);
+  if(pg)pg.classList.add('active');
+  document.querySelectorAll('.nl').forEach(a=>a.classList.toggle('on',a.dataset.p===n));
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(observe,100);
+  closePopup();
+}
+// MOBILE
+function toggleMob(){document.getElementById('mob').classList.toggle('show')}
+// SCROLL
+let sbarDismissed=false;
+window.addEventListener('scroll',()=>{
+  const s=document.documentElement;
+  const pct=(s.scrollTop/(s.scrollHeight-s.clientHeight))*100;
+  document.getElementById('spb').style.width=pct+'%';
+  document.getElementById('nav').classList.toggle('sc',scrollY>45);
+  if(!sbarDismissed){
+    const sb=document.getElementById('sbar');
+    if(scrollY>320){sb.classList.add('show');document.getElementById('floatBtns').style.bottom='5rem'}
+    else{sb.classList.remove('show');document.getElementById('floatBtns').style.bottom='1.5rem'}
+  }
+  if(pct>50&&!popShown){popShown=true;openAudit()}
+});
+// STICKY BAR
+function closeSbar(){sbarDismissed=true;document.getElementById('sbar').classList.remove('show');document.getElementById('floatBtns').style.bottom='1.5rem'}
+// WA QUICK
+setTimeout(()=>{document.getElementById('waq').classList.add('show')},22000);
+// POPUP
+let popShown=false;
+function openAudit(){switchTab('audit');document.getElementById('popup').classList.add('show');popShown=true}
+function openQuote(){switchTab('quote');document.getElementById('popup').classList.add('show');popShown=true}
+function closePopup(){document.getElementById('popup').classList.remove('show')}
+function popClickOut(e){if(e.target===document.getElementById('popup'))closePopup()}
+function switchTab(t){
+  document.getElementById('tab-audit').classList.toggle('on',t==='audit');
+  document.getElementById('tab-quote').classList.toggle('on',t==='quote');
+  document.getElementById('mode-audit').style.display=t==='audit'?'block':'none';
+  document.getElementById('mode-quote').style.display=t==='quote'?'block':'none';
+}
+// SUBMIT AUDIT
+function submitAudit(btn){
+  const nm=document.getElementById('a-name').value.trim();
+  const em=document.getElementById('a-email').value.trim();
+  if(!nm||!em){btn.style.background='#7f1d1d';btn.innerHTML='<i class="fas fa-exclamation-circle"></i> Please fill name & email';setTimeout(()=>{btn.style.background='';btn.innerHTML='<i class="fas fa-search"></i>Send My Free Audit →'},2200);return}
+  btn.innerHTML='<i class="fas fa-check"></i> Sent! Samir SK will reply within 24 hours 🎉';btn.style.background='#166534';btn.disabled=true;
+  setTimeout(()=>{closePopup()},2800);
+}
+// SUBMIT QUOTE
+function submitQuote(btn){
+  const nm=document.getElementById('q-name').value.trim();
+  const co=document.getElementById('q-contact').value.trim();
+  if(!nm||!co){btn.style.background='#7f1d1d';btn.innerHTML='<i class="fas fa-exclamation-circle"></i> Please fill name & contact';setTimeout(()=>{btn.style.background='';btn.innerHTML='<i class="fas fa-paper-plane"></i>Send Quote Request'},2200);return}
+  btn.innerHTML='<i class="fas fa-check"></i> Sent! Samir SK will reply within 24 hours 🎉';btn.style.background='#166534';btn.disabled=true;
+  setTimeout(()=>{closePopup()},2500);
+}
+// EXIT INTENT
+let exitShown=false;
+document.addEventListener('mouseleave',e=>{
+  if(e.clientY<8&&!exitShown&&!popShown){exitShown=true;document.getElementById('etst').classList.add('show');setTimeout(closeExit,9000)}
+});
+function closeExit(){document.getElementById('etst').classList.remove('show')}
+// TIMED POPUP
+setTimeout(()=>{if(!popShown)openAudit()},45000);
+// KEYBOARD
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePopup();closeExit()}});
+// FAQ
+function tFaq(el){const was=el.classList.contains('open');document.querySelectorAll('.faq').forEach(f=>f.classList.remove('open'));if(!was)el.classList.add('open')}
+// PORTFOLIO FILTER
+function pfilt(b,c){document.querySelectorAll('.pfb').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('#pfg .pfc').forEach(x=>{x.style.display=(c==='all'||x.dataset.c===c)?'':'none'})}
+// CONTACT FORM
+function sendForm(b){b.innerHTML='<i class="fas fa-check"></i> Message sent! Samir SK will reply within 24 hours.';b.style.background='#166534';b.disabled=true;setTimeout(()=>{b.innerHTML='<i class="fas fa-paper-plane"></i>Send to Samir SK — Reply in 24 Hours';b.style.background='';b.disabled=false},4000)}
+// SCROLL OBSERVER
+function observe(){
+  const items=document.querySelectorAll('.page.active .fi:not(.v),.page.active .fi2:not(.v),.page.active .fi3:not(.v)');
+  const obs=new IntersectionObserver((entries)=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('v'),i*40)}})},{threshold:0.08});
+  items.forEach(el=>obs.observe(el));
+}
+observe();
+</script>
+</body>
+</html>
